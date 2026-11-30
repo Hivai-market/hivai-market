@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hivai Market — Beranda</title>
+  <link rel="stylesheet" href="./shared/css/global.css" />
+</head>
+<body>
+  <main class="hv-container">
+    <!-- Pengumuman / Info Dinamis dari Supabase settings -->
+    <div id="hvAnnouncement" class="hv-announcement">
+      Memuat pengumuman Hivai Market...
+    </div>
+
+    <!-- 1. Hero Section Dinamis -->
+    <section class="hv-section hv-hero" id="sec-hero">
+      <div>
+        <span class="hv-badge" id="heroBadge">HIVAI MARKET</span>
+        <h1 class="hv-hero-title" id="heroTitle">CARI AKUN, TOP UP & LAYANAN AMAN</h1>
+        <p class="hv-section-sub" id="heroSubtitle">
+          Platform terstruktur untuk katalog akun, layanan top up, rekber, dan informasi transparan.
+        </p>
+        <div class="hv-btn-row">
+          <a href="#sec-budget-filter" class="hv-btn hv-btn-primary">Cari Akun Sekarang</a>
+          <a href="./pages/toko-produk/index.html" class="hv-btn hv-btn-outline">Toko Produk</a>
+          <a href="./pages/jual-akun/index.html" class="hv-btn hv-btn-outline">Jual Akun</a>
+        </div>
+      </div>
+      <div>
+        <img id="heroImage" src="./shared/assets/images/mascot-placeholder.png" alt="Maskot Hivai Market" class="hv-hero-img" />
+      </div>
+    </section>
+
+    <!-- 2. Penjelasan Singkat Hivai -->
+    <section class="hv-section" id="sec-about">
+      <h2 class="hv-section-title">Tentang Hivai Market</h2>
+      <p class="hv-section-sub">
+        Hivai Market disusun untuk memudahkan transaksi jual beli akun, top up, joki, serta pengecekan informasi pendukung secara jelas dan terarah. Data katalog, riwayat terjual, dan ulasan terhubung langsung ke basis data resmi.
+      </p>
+    </section>
+
+    <!-- 3 & 4. Cari Akun Sesuai Budget & Per Jumlah Skin -->
+    <section class="hv-section" id="sec-budget-filter">
+      <h2 class="hv-section-title">Cari Akun Sesuai Budget & Jumlah Skin</h2>
+      <p class="hv-section-sub">
+        Saring stok ready berdasarkan batas budget dan kata kunci jumlah skin / spesifikasi pada deskripsi.
+      </p>
+      <div class="hv-grid-2" style="margin-bottom: 10px;">
+        <div>
+          <label for="filterBudget" class="hv-stat-label">Maksimal Budget (Rp)</label>
+          <select id="filterBudget" class="hv-select">
+            <option value="">Semua Budget</option>
+            <option value="50000">≤ Rp 50.000</option>
+            <option value="150000">≤ Rp 150.000</option>
+            <option value="300000">≤ Rp 300.000</option>
+            <option value="500000">≤ Rp 500.000</option>
+            <option value="1000000">≤ Rp 1.000.000</option>
+          </select>
+        </div>
+        <div>
+          <label for="filterSkinKeyword" class="hv-stat-label">Cari Jumlah Skin / Kata Kunci</label>
+          <input id="filterSkinKeyword" type="text" class="hv-input" placeholder="Contoh: 100 skin, collector, mythic" />
+        </div>
+      </div>
+      <div id="filteredCatalogGrid" class="hv-grid-2">
+        <p class="hv-section-sub">Memuat katalog produk...</p>
+      </div>
+    </section>
+
+    <!-- 5. Kisaran Harga Akun ML Hivai -->
+    <section class="hv-section" id="sec-price-guide">
+      <h2 class="hv-section-title">Kisaran Harga Akun ML Hivai</h2>
+      <p class="hv-section-sub" id="priceGuideNote">
+        Patokan estimasi umum sebelum cek detail spesifikasi dan skin akun:
+      </p>
+      <div class="hv-grid-2">
+        <div class="hv-card">
+          <strong>Tier Pelajar / Pemula</strong>
+          <span class="hv-price">Rp 25.000 – Rp 100.000</span>
+          <span class="hv-stat-label">Cocok untuk akun main santai atau skin awal.</span>
+        </div>
+        <div class="hv-card">
+          <strong>Tier Menengah / Skin Koleksi</strong>
+          <span class="hv-price">Rp 100.000 – Rp 350.000</span>
+          <span class="hv-stat-label">Variasi skin lebih banyak & emblem/hero lebih lengkap.</span>
+        </div>
+        <div class="hv-card">
+          <strong>Tier Sultan / Event & Collector</strong>
+          <span class="hv-price">Rp 350.000 – Rp 1.000.000+</span>
+          <span class="hv-stat-label">Skin langka/event/jumlah skin tinggi sesuai kondisi.</span>
+        </div>
+        <div class="hv-card">
+          <strong>Rekber Resmi Hivai</strong>
+          <span class="hv-price">Fee Rp 2.000</span>
+          <span class="hv-stat-label">Transaksi aman dengan pendampingan admin.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Dashboard Data Langsung -->
+    <section class="hv-section" id="sec-live-dashboard">
+      <h2 class="hv-section-title">Dashboard Data Langsung</h2>
+      <p class="hv-section-sub">Ringkasan data real-time dari database Hivai Market.</p>
+      <div class="hv-stats-grid">
+        <div class="hv-stat-box">
+          <div class="hv-stat-num" id="statReadyCount">0</div>
+          <div class="hv-stat-label">Produk Ready</div>
+        </div>
+        <div class="hv-stat-box">
+          <div class="hv-stat-num" id="statSoldCount">0</div>
+          <div class="hv-stat-label">Riwayat Sold</div>
+        </div>
+        <div class="hv-stat-box">
+          <div class="hv-stat-num" id="statReviewCount">0</div>
+          <div class="hv-stat-label">Total Ulasan</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Data Transparansi -->
+    <section class="hv-section" id="sec-transparency">
+      <h2 class="hv-section-title">Data Transparansi</h2>
+      <p class="hv-section-sub">
+        Seluruh status stok ready, produk terjual, serta ulasan pembeli ditampilkan apa adanya sesuai catatan database. Riwayat akun yang sudah terjual tetap dapat dilihat di menu <strong>Riwayat Terjual</strong> sebagai arsip transaksi.
+      </p>
+    </section>
+
+    <!-- 8. Cara Jual Akun & Cek Skin CS Tele -->
+    <section class="hv-section" id="sec-sell-guide">
+      <h2 class="hv-section-title">Cara Jual Akun & Cek Skin CS Tele</h2>
+      <p class="hv-section-sub">
+        1. Siapkan ID/Server & detail akun.<br />
+        2. Hubungi CS Telegram resmi untuk pengecekan skin & penawaran harga.<br />
+        3. Sepakati harga dan lakukan proses serah terima sesuai prosedur.
+      </p>
+      <div class="hv-btn-row">
+        <a id="btnCsTele" href="#" target="_blank" rel="noopener" class="hv-btn hv-btn-primary">Hubungi CS Telegram</a>
+        <a href="./pages/jual-akun/index.html" class="hv-btn hv-btn-outline">Buka Halaman Jual Akun</a>
+      </div>
+    </section>
+
+    <!-- 9. Cara Beli Akun -->
+    <section class="hv-section" id="sec-buy-guide">
+      <h2 class="hv-section-title">Cara Beli Akun</h2>
+      <p class="hv-section-sub">
+        1. Pilih akun berstatus <strong>Ready</strong> di katalog atau pencarian.<br />
+        2. Periksa spesifikasi dan tanyakan detail bila perlu.<br />
+        3. Lakukan pembayaran & pengamanan data akun sesuai panduan admin.
+      </p>
+    </section>
+
+    <!-- 10. Ulasan & Testimoni Pembeli -->
+    <section class="hv-section" id="sec-reviews">
+      <h2 class="hv-section-title">Ulasan & Testimoni Pembeli</h2>
+      <p class="hv-section-sub">Catatan ulasan langsung dari tabel <code>review</code>.</p>
+      <div id="reviewsList" class="hv-grid-2">
+        <p class="hv-section-sub">Memuat ulasan...</p>
+      </div>
+    </section>
+
+    <!-- 11. Catatan Kasus Publik -->
+    <section class="hv-section" id="sec-public-cases">
+      <h2 class="hv-section-title">Catatan Kasus Publik</h2>
+      <p class="hv-section-sub">
+        Edukasi dan catatan umum terkait modus penipuan, kloning akun/CS, atau sengketa transaksi agar pembeli dan penjual lebih waspada. Cek data spesifik juga tersedia di menu <strong>Cek Mafia</strong> dan <strong>Cek Kasus Akun</strong>.
+      </p>
+    </section>
+
+    <!-- 12. Legalitas -->
+    <section class="hv-section" id="sec-legal">
+      <h2 class="hv-section-title">Legalitas & Ketentuan Layanan</h2>
+      <p class="hv-section-sub">
+        Hivai Market beroperasi sebagai layanan katalog produk, top up/joki, dan informasi pendukung. Pengguna bertanggung jawab atas kebenaran data yang diberikan saat transaksi.
+      </p>
+    </section>
+
+    <!-- 13. Pertanyaan (FAQ) -->
+    <section class="hv-section" id="sec-faq">
+      <h2 class="hv-section-title">Pertanyaan Umum (FAQ)</h2>
+      <p class="hv-section-sub">
+        <strong>Q: Apakah akun yang sudah sold masih bisa dilihat?</strong><br />
+        A: Ya, dapat dicek melalui menu Riwayat Terjual.<br /><br />
+        <strong>Q: Berapa biaya rekber di Hivai Market?</strong><br />
+        A: Fee rekber Rp 2.000 sesuai ketentuan yang berlaku di halaman Rekber.
+      </p>
+    </section>
+
+    <!-- 14. Media -->
+    <section class="hv-section" id="sec-media">
+      <h2 class="hv-section-title">Media & Kanal Resmi</h2>
+      <p class="hv-section-sub">Pastikan selalu mengakses kanal resmi Hivai Market untuk menghindari akun tiruan.</p>
+      <div class="hv-btn-row">
+        <a id="btnMediaTele" href="#" target="_blank" rel="noopener" class="hv-btn hv-btn-outline">Telegram</a>
+        <a id="btnMediaWa" href="#" target="_blank" rel="noopener" class="hv-btn hv-btn-outline">WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- 15. Penutup -->
+    <section class="hv-section" id="sec-closing">
+      <h2 class="hv-section-title">Penutup</h2>
+      <p class="hv-section-sub">
+        Terima kasih telah berkunjung ke <strong>Hivai Market</strong>. Selalu utamakan keamanan data dan transaksi resmi.
+      </p>
+    </section>
+  </main>
+
+  <!-- Modal Detail Produk -->
+  <div id="productModalBackdrop" class="hv-modal-backdrop hidden">
+    <div class="hv-modal" id="productModalContent"></div>
+  </div>
+
+  <script type="module" src="./shared/js/home.js"></script>
+</body>
+</html>
