@@ -48,14 +48,15 @@ export function renderLayout(activeKey = "beranda") {
     { key: "cek-kasus", label: "Cek Kasus Akun", href: `${root}pages/cek-kasus/index.html` }
   ];
 
-  // 5 slot bottom navbar (tanpa Top Up)
+    // 5 slot bottom navbar (tombol kanan bawah diubah menjadi Joki)
   const bottomMenus = [
     { key: "beranda", label: "Beranda", href: `${root}index.html`, icon: "⌂" },
     { key: "cari", label: "Cari", href: `${root}pages/cari/index.html`, icon: "⌕" },
     { key: "toko-produk", label: "Toko", href: `${root}pages/toko-produk/index.html`, icon: "◈", center: true },
     { key: "riwayat-terjual", label: "Riwayat", href: `${root}pages/riwayat-terjual/index.html`, icon: "◷" },
-    { key: "lainnya", label: "Lainnya", href: "#menu-drawer", icon: "☰", isDrawerTrigger: true }
+    { key: "joki", label: "Joki", href: `${root}pages/joki/index.html`, icon: "⚔" }
   ];
+
 
   document.getElementById("hvTopHeader")?.remove();
   document.getElementById("hvDrawerBackdrop")?.remove();
@@ -96,16 +97,16 @@ export function renderLayout(activeKey = "beranda") {
   bottomNav.id = "hvBottomNav";
   bottomNav.className = "hv-bottom-nav";
   bottomNav.setAttribute("aria-label", "Navigasi Bawah");
-  bottomNav.innerHTML = bottomMenus.map(b => `
+    bottomNav.innerHTML = bottomMenus.map(b => `
     <a
       href="${b.href}"
-      data-drawer-trigger="${b.isDrawerTrigger ? "1" : "0"}"
       class="hv-bottom-item ${b.center ? "is-center" : ""} ${activeKey === b.key ? "active" : ""}"
     >
       <span class="hv-bottom-icon">${b.icon}</span>
       <span class="hv-bottom-label">${b.label}</span>
     </a>
   `).join("");
+
 
   document.body.prepend(header);
   document.body.appendChild(drawerBackdrop);
