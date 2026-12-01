@@ -79,7 +79,7 @@ body {
   object-fit: cover;
   border-radius: 12px;
   display: block;
-  transform: translateY(4px);
+  transform: translateY(0px);
 }
 
 /* Sidebar Drawer (Tersembunyi di luar layar sampai .open ditambahkan) */
