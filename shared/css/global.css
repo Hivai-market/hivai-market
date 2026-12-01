@@ -132,20 +132,33 @@ body {
 }
 
 .hv-drawer-link {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   padding: 10px 12px;
   border-radius: 10px;
   color: #cbd5e1;
   text-decoration: none;
-  font-size: 0.88rem;
   font-weight: 600;
 }
 
-.hv-drawer-link:hover,
-.hv-drawer-link.active {
-  background: rgba(56, 189, 248, 0.14);
-  color: #38bdf8;
+.hv-drawer-title {
+  font-size: 0.88rem;
+  line-height: 1.25;
 }
+
+.hv-drawer-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #94a3b8;
+  line-height: 1.25;
+}
+
+.hv-drawer-link.active .hv-drawer-sub,
+.hv-drawer-link:hover .hv-drawer-sub {
+  color: #7dd3fc;
+}
+
 
 /* Bottom Navbar */
 .hv-bottom-nav {
