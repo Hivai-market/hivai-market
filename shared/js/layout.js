@@ -30,25 +30,35 @@ function getRootPrefix() {
 export function renderLayout(activeKey = "beranda") {
   const root = getRootPrefix();
 
-  // Daftar menu sidebar (Top Up sudah dihapus)
   const sidebarMenus = [
     { key: "beranda", label: "Beranda", href: `${root}index.html` },
-    { key: "toko-produk", label: "Toko Produk", href: `${root}pages/toko-produk/index.html` },
-    { key: "cari", label: "Cari Akun", href: `${root}pages/cari/index.html` },
-    { key: "joki", label: "Joki", href: `${root}pages/joki/index.html` },
-    { key: "jual-akun", label: "Jual Akun & Cek Skin CS Tele", href: `${root}pages/jual-akun/index.html` },
-    { key: "kalkulator-harga", label: "Kalkulator Estimasi Harga", href: `${root}pages/kalkulator-harga/index.html` },
-    { key: "cek-akun-ml", label: "Cek Akun ML", href: `${root}pages/cek-akun-ml/index.html` },
-    { key: "cek-skin", label: "Cek Skin", href: `${root}pages/cek-skin/index.html` },
+    { key: "jual-akun", label: "Jual Akun", href: `${root}pages/jual-akun/index.html` },
+    { key: "kalkulator-harga", label: "Kalkulator Akun", href: `${root}pages/kalkulator-harga/index.html` },
+    {
+      key: "cek-akun-ml",
+      label: "Cek Akun ML",
+      sub: "Nickname, region, umur",
+      href: `${root}pages/cek-akun-ml/index.html`
+    },
+    {
+      key: "cek-skin",
+      label: "Cek Skin",
+      sub: "Liat full skin dari ID",
+      href: `${root}pages/cek-skin/index.html`
+    },
     { key: "riwayat-terjual", label: "Riwayat Terjual", href: `${root}pages/riwayat-terjual/index.html` },
-    { key: "artikel-tips", label: "Artikel & Tips", href: `${root}pages/artikel-tips/index.html` },
-    { key: "favorit-akun", label: "Favorit Akun", href: `${root}pages/favorit-akun/index.html` },
-    { key: "rekber", label: "Rekber Fee 2K", href: `${root}pages/rekber/index.html` },
+    {
+      key: "artikel-tips",
+      label: "Artikel",
+      sub: "Tips & panduan",
+      href: `${root}pages/artikel-tips/index.html`
+    },
+    { key: "favorit-akun", label: "Favorit", href: `${root}pages/favorit-akun/index.html` },
     { key: "cek-mafia", label: "Cek Mafia", href: `${root}pages/cek-mafia/index.html` },
     { key: "cek-kasus", label: "Cek Kasus Akun", href: `${root}pages/cek-kasus/index.html` }
   ];
 
-    // 5 slot bottom navbar (tombol kanan bawah diubah menjadi Joki)
+  // 5 slot bottom navbar (kanan bawah Joki)
   const bottomMenus = [
     { key: "beranda", label: "Beranda", href: `${root}index.html`, icon: "⌂" },
     { key: "cari", label: "Cari", href: `${root}pages/cari/index.html`, icon: "⌕" },
@@ -57,12 +67,10 @@ export function renderLayout(activeKey = "beranda") {
     { key: "joki", label: "Joki", href: `${root}pages/joki/index.html`, icon: "⚔" }
   ];
 
-
   document.getElementById("hvTopHeader")?.remove();
   document.getElementById("hvDrawerBackdrop")?.remove();
   document.getElementById("hvBottomNav")?.remove();
 
-  // Di sini kamu bisa atur posisi logo, judul, dan badge di header
   const header = document.createElement("header");
   header.id = "hvTopHeader";
   header.className = "hv-header";
@@ -87,7 +95,10 @@ export function renderLayout(activeKey = "beranda") {
       </div>
       <nav class="hv-drawer-list">
         ${sidebarMenus.map(m => `
-          <a href="${m.href}" class="hv-drawer-link ${activeKey === m.key ? "active" : ""}">${m.label}</a>
+          <a href="${m.href}" class="hv-drawer-link ${activeKey === m.key ? "active" : ""}">
+            <span class="hv-drawer-title">${m.label}</span>
+            ${m.sub ? `<span class="hv-drawer-sub">${m.sub}</span>` : ""}
+          </a>
         `).join("")}
       </nav>
     </aside>
@@ -97,7 +108,7 @@ export function renderLayout(activeKey = "beranda") {
   bottomNav.id = "hvBottomNav";
   bottomNav.className = "hv-bottom-nav";
   bottomNav.setAttribute("aria-label", "Navigasi Bawah");
-    bottomNav.innerHTML = bottomMenus.map(b => `
+  bottomNav.innerHTML = bottomMenus.map(b => `
     <a
       href="${b.href}"
       class="hv-bottom-item ${b.center ? "is-center" : ""} ${activeKey === b.key ? "active" : ""}"
@@ -106,7 +117,6 @@ export function renderLayout(activeKey = "beranda") {
       <span class="hv-bottom-label">${b.label}</span>
     </a>
   `).join("");
-
 
   document.body.prepend(header);
   document.body.appendChild(drawerBackdrop);
@@ -121,16 +131,8 @@ export function renderLayout(activeKey = "beranda") {
   drawerBackdrop.addEventListener("click", (e) => {
     if (e.target === drawerBackdrop) closeDrawer();
   });
-
-  bottomNav.querySelectorAll('[data-drawer-trigger="1"]').forEach(el => {
-    el.addEventListener("click", (e) => {
-      e.preventDefault();
-      openDrawer();
-    });
-  });
 }
 
-// Otomatis pasang layout saat halaman siap
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     if (!document.getElementById("hvTopHeader")) renderLayout("beranda");
@@ -138,4 +140,3 @@ if (document.readyState === "loading") {
 } else if (!document.getElementById("hvTopHeader")) {
   renderLayout("beranda");
 }
-
