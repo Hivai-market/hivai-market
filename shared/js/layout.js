@@ -30,7 +30,7 @@ function getRootPrefix() {
 export function renderLayout(activeKey = "beranda") {
   const root = getRootPrefix();
 
-  const sidebarMenus = [
+    const sidebarMenus = [
     { key: "beranda", label: "Beranda", href: `${root}index.html` },
     { key: "jual-akun", label: "Jual Akun", href: `${root}pages/jual-akun/index.html` },
     { key: "kalkulator-harga", label: "Kalkulator Akun", href: `${root}pages/kalkulator-harga/index.html` },
@@ -54,9 +54,16 @@ export function renderLayout(activeKey = "beranda") {
       href: `${root}pages/artikel-tips/index.html`
     },
     { key: "favorit-akun", label: "Favorit", href: `${root}pages/favorit-akun/index.html` },
+    {
+      key: "rekber",
+      label: "Rekber",
+      sub: "Layanan rekber resmi",
+      href: `${root}pages/rekber/index.html`
+    },
     { key: "cek-mafia", label: "Cek Mafia", href: `${root}pages/cek-mafia/index.html` },
     { key: "cek-kasus", label: "Cek Kasus Akun", href: `${root}pages/cek-kasus/index.html` }
   ];
+
 
   // 5 slot bottom navbar (kanan bawah Joki)
   const bottomMenus = [
