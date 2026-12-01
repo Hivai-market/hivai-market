@@ -78,19 +78,25 @@ export function renderLayout(activeKey = "beranda") {
   document.getElementById("hvDrawerBackdrop")?.remove();
   document.getElementById("hvBottomNav")?.remove();
 
-  const header = document.createElement("header");
+    const header = document.createElement("header");
   header.id = "hvTopHeader";
   header.className = "hv-header";
   header.innerHTML = `
     <div class="hv-header-inner">
       <button type="button" id="hvHamburgerBtn" class="hv-hamburger" aria-label="Buka Menu">☰</button>
+      <a href="${root}index.html" class="hv-brand-wrap">
+        <span class="hv-brand-title">${HIVAI_CONFIG.brandName || "HIVAI MARKET"}</span>
+      </a>
       <a href="${root}index.html" class="hv-header-logo-link" aria-label="Logo Hivai Market">
-  <img
-    src="${root}1795587686261.jpg"
-    alt="Logo Hivai Market"
-    class="hv-header-logo"
-  />
-</a>
+        <img
+          src="${root}1795587686261.jpg"
+          alt="Logo Hivai Market"
+          class="hv-header-logo"
+        />
+      </a>
+    </div>
+  `;
+
 
 
   const drawerBackdrop = document.createElement("div");
