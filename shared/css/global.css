@@ -63,21 +63,24 @@ body {
 }
 .hv-header-logo-link {
   margin-left: auto;
+  margin-right: -4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   text-decoration: none;
+  position: relative;
+  z-index: 2;
 }
 
 .hv-header-logo {
-  width: 34px;
-  height: 34px;
+  width: 54px;
+  height: 54px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 12px;
   display: block;
-    }
-
+  transform: translateY(4px);
+}
 
 /* Sidebar Drawer (Tersembunyi di luar layar sampai .open ditambahkan) */
 .hv-drawer-backdrop {
