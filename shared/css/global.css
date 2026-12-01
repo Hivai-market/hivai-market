@@ -61,16 +61,23 @@ body {
   letter-spacing: 0.5px;
   white-space: nowrap;
 }
-
-.hv-header-tag {
+.hv-header-logo-link {
   margin-left: auto;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: rgba(56, 189, 248, 0.14);
-  color: #38bdf8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
 }
+
+.hv-header-logo {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+    }
+
 
 /* Sidebar Drawer (Tersembunyi di luar layar sampai .open ditambahkan) */
 .hv-drawer-backdrop {
