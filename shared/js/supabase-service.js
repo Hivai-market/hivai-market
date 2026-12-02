@@ -1,1 +1,97 @@
 
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+
+function headers(prefer = "return=representation") {
+  return {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    "Content-Type": "application/json",
+    Prefer: prefer,
+  };
+}
+
+function baseUrl(table, query = "") {
+  return `${SUPABASE_URL}/rest/v1/${table}${query ? `?${query}` : ""}`;
+}
+
+export async function getAnnouncementSetting() {
+  const res = await fetch(
+    baseUrl("settings", "key=eq.announcement&select=key,value"),
+    { headers: headers() }
+  );
+  if (!res.ok) throw new Error(`Gagal memuat pengumuman (${res.status})`);
+  const rows = await res.json();
+  if (!rows.length) {
+    return { text: "", active: false };
+  }
+  try {
+    return JSON.parse(rows[0].value);
+  } catch {
+    return { text: rows[0].value || "", active: Boolean(rows[0].value) };
+  }
+}
+
+export async function saveAnnouncementSetting(payload) {
+  const body = [
+    {
+      key: "announcement",
+      value: JSON.stringify(payload),
+    },
+  ];
+  const res = await fetch(baseUrl("settings", "on_conflict=key"), {
+    method: "POST",
+    headers: headers("resolution=merge-duplicates,return=representation"),
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal menyimpan pengumuman (${res.status}): ${errText}`);
+  }
+  return await res.json();
+}
+
+export async function fetchProducts() {
+  const res = await fetch(
+    baseUrl("products", "select=id,name,category,price,stock,description,image_url,seller_phone,created_at&order=id.desc"),
+    { headers: headers() }
+  );
+  if (!res.ok) throw new Error(`Gagal memuat produk (${res.status})`);
+  return await res.json();
+}
+
+export async function createProduct(item) {
+  const res = await fetch(baseUrl("products"), {
+    method: "POST",
+    headers: headers(),
+    body: JSON.stringify([item]),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal menambah produk (${res.status}): ${errText}`);
+  }
+  return await res.json();
+}
+
+export async function updateProduct(id, item) {
+  const res = await fetch(baseUrl("products", `id=eq.${encodeURIComponent(id)}`), {
+    method: "PATCH",
+    headers: headers(),
+    body: JSON.stringify(item),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal memperbarui produk (${res.status}): ${errText}`);
+  }
+  return await res.json();
+}
+
+export async function deleteProduct(id) {
+  const res = await fetch(baseUrl("products", `id=eq.${encodeURIComponent(id)}`), {
+    method: "DELETE",
+    headers: headers("return=minimal"),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal menghapus produk (${res.status}): ${errText}`);
+  }
+}
