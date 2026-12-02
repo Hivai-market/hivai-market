@@ -1,7 +1,202 @@
+/* Reset dasar agar tidak bergantung pada tokens.css / layout.css */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #060b19;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .hidden {
   display: none !important;
 }
 
+/* Header buatan layout.js (#hvTopHeader) */
+#hvTopHeader.hv-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(9, 15, 30, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.hv-header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hv-hamburger {
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hv-brand-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.hv-brand-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hv-header-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hv-header-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+/* Drawer menu dari layout.js */
+.hv-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  z-index: 60;
+  display: none;
+}
+
+.hv-drawer-backdrop.open {
+  display: block;
+}
+
+.hv-drawer {
+  width: 270px;
+  max-width: 82vw;
+  height: 100%;
+  background: #0f172a;
+  border-right: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.hv-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.hv-close-btn {
+  background: rgba(51, 65, 85, 0.7);
+  color: #f8fafc;
+  border: none;
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+.hv-drawer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hv-drawer-link {
+  display: flex;
+  flex-direction: column;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.hv-drawer-link.active,
+.hv-drawer-link:hover {
+  background: rgba(2, 132, 199, 0.22);
+  color: #38bdf8;
+}
+
+.hv-drawer-sub {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Bottom nav dari layout.js (#hvBottomNav) */
+#hvBottomNav.hv-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: rgba(9, 15, 30, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px;
+}
+
+.hv-bottom-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hv-bottom-item.active {
+  color: #38bdf8;
+}
+
+.hv-bottom-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Konten utama Admin */
 .hv-admin-wrap {
   width: 100%;
   max-width: 720px;
@@ -10,16 +205,31 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  box-sizing: border-box;
 }
 
 .hv-admin-hero,
 .hv-admin-card {
-  background: rgba(15, 23, 42, 0.85);
+  background: rgba(15, 23, 42, 0.92);
   border: 1px solid rgba(148, 163, 184, 0.16);
   border-radius: 16px;
   padding: 18px;
-  box-sizing: border-box;
+}
+
+.hv-admin-hero h1 {
+  margin: 4px 0 6px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.hv-admin-hero p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13.5px;
+}
+
+.hv-admin-card h2 {
+  margin: 0 0 6px;
+  font-size: 17px;
 }
 
 .hv-badge {
@@ -31,15 +241,16 @@
   border-radius: 999px;
   background: rgba(14, 165, 233, 0.16);
   color: #38bdf8;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .hv-admin-tabs {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: 6px;
   margin-bottom: 12px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .hv-tab-btn {
@@ -47,8 +258,9 @@
   padding: 10px 14px;
   border-radius: 12px;
   border: 1px solid rgba(148, 163, 184, 0.2);
-  background: rgba(15, 23, 42, 0.7);
+  background: rgba(15, 23, 42, 0.85);
   color: #cbd5e1;
+  font-family: inherit;
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
@@ -94,12 +306,12 @@
 .hv-admin-input,
 .hv-admin-textarea {
   width: 100%;
-  box-sizing: border-box;
   padding: 10px 12px;
   border-radius: 10px;
   border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(2, 6, 23, 0.75);
+  background: rgba(2, 6, 23, 0.8);
   color: #f8fafc;
+  font-family: inherit;
   font-size: 14px;
 }
 
@@ -122,6 +334,7 @@
   padding: 9px 14px;
   border-radius: 10px;
   border: none;
+  font-family: inherit;
   font-weight: 600;
   font-size: 13px;
   cursor: pointer;
@@ -161,7 +374,7 @@
   gap: 12px;
   padding: 12px;
   border-radius: 12px;
-  background: rgba(2, 6, 23, 0.65);
+  background: rgba(2, 6, 23, 0.7);
   border: 1px solid rgba(148, 163, 184, 0.14);
 }
 
@@ -193,16 +406,6 @@
 .hv-admin-error {
   font-size: 13px;
   color: #f87171;
-}
-
-/* Batasi hanya gambar logo header agar tidak membesar */
-.hv-header-logo {
-  width: 36px;
-  height: 36px;
-  max-width: 36px;
-  max-height: 36px;
-  border-radius: 10px;
-  object-fit: cover;
 }
 
 @media (max-width: 480px) {
