@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panel Admin — Hivai Market</title>
-  <link rel="stylesheet" href="../../shared/css/global.css" />
-  <link rel="stylesheet" href="../../shared/css/admin.css" />
+  <title>Panel Admin — HIVAI MARKET</title>
+  <link rel="stylesheet" href="./shared/css/tokens.css" />
+  <link rel="stylesheet" href="./shared/css/layout.css" />
+  <link rel="stylesheet" href="./shared/css/admin.css" />
 </head>
 <body>
-  <main class="hv-admin-main">
-    <section class="hv-admin-head">
-      <span class="hv-admin-badge">CONTROL CENTER</span>
+  <div id="hv-header"></div>
+
+  <main class="hv-admin-wrap">
+    <section class="hv-admin-hero">
+      <span class="hv-badge">CONTROL CENTER</span>
       <h1>Panel Admin Hivai Market</h1>
-      <p>Kelola pengumuman beranda, stok produk, dan pengaduan pengguna dari satu tempat.</p>
+      <p>Kelola pengumuman beranda, produk ready, produk sold, dan ulasan pembeli dalam satu tempat.</p>
     </section>
 
-    <!-- Gerbang Akses Admin -->
+    <!-- Gate Akses Admin -->
     <section id="hvAdminGate" class="hv-admin-card">
       <h2>Akses Admin</h2>
       <p class="hv-admin-muted">Masukkan kode akses admin untuk membuka panel pengelolaan.</p>
-      <form id="hvAdminLoginForm" class="hv-admin-row">
+      <form id="hvAdminLoginForm" class="hv-admin-form">
         <input
           type="password"
           id="hvAdminPinInput"
@@ -28,132 +31,180 @@
           required
         />
         <button type="submit" class="hv-admin-btn hv-btn-primary">Masuk</button>
+        <p id="hvAdminLoginMsg" class="hv-admin-error"></p>
       </form>
-      <p id="hvAdminLoginMsg" class="hv-admin-status"></p>
     </section>
 
-    <!-- Area Utama Panel Admin -->
-    <section id="hvAdminPanel" class="hv-admin-panel hidden">
-      <div class="hv-admin-tabs" role="tablist" aria-label="Menu Admin">
-        <button type="button" class="hv-tab-btn active" data-tab="pengumuman">Pengumuman</button>
-        <button type="button" class="hv-tab-btn" data-tab="stok">Stok Produk</button>
-        <button type="button" class="hv-tab-btn" data-tab="pengaduan">Pengaduan</button>
-      </div>
+    <!-- Panel Utama -->
+    <section id="hvAdminPanel" class="hidden">
+      <nav class="hv-admin-tabs" aria-label="Menu Admin">
+        <button type="button" class="hv-tab-btn active" data-tab="ready">
+          Produk Ready (<span id="hvReadyCount">0</span>)
+        </button>
+        <button type="button" class="hv-tab-btn" data-tab="sold">
+          Produk Sold (<span id="hvSoldCount">0</span>)
+        </button>
+        <button type="button" class="hv-tab-btn" data-tab="reviews">
+          Ulasan (<span id="hvReviewCount">0</span>)
+        </button>
+        <button type="button" class="hv-tab-btn" data-tab="announcement">
+          Pengumuman
+        </button>
+      </nav>
 
-      <!-- Tab 1: Pengumuman -->
-      <div id="tab-pengumuman" class="hv-tab-content active">
+      <!-- TAB 1: PRODUK READY -->
+      <div id="tab-ready" class="hv-tab-content active">
         <div class="hv-admin-card">
-          <h2>Kelola Pengumuman Beranda</h2>
-          <form id="hvAnnouncementForm" class="hv-admin-stack">
-            <label class="hv-admin-field">
-              <span>Teks Pengumuman</span>
-              <textarea
-                id="hvAnnouncementText"
-                class="hv-admin-textarea"
-                rows="3"
-                placeholder="Contoh: Transaksi akun & joki buka jam 08.00 - 23.00 WIB. Selalu pakai rekber resmi!"
-                required
-              ></textarea>
-            </label>
-
-            <label class="hv-admin-check">
-              <input type="checkbox" id="hvAnnouncementActive" checked />
-              <span>Tampilkan pengumuman di halaman Beranda</span>
-            </label>
-
-            <div class="hv-admin-row">
-              <button type="submit" class="hv-admin-btn hv-btn-primary">Simpan Pengumuman</button>
-              <button type="button" id="hvResetAnnouncementBtn" class="hv-admin-btn hv-btn-secondary">Reset</button>
-            </div>
-          </form>
-          <p id="hvAnnouncementStatus" class="hv-admin-status"></p>
-        </div>
-      </div>
-
-      <!-- Tab 2: Stok Produk -->
-      <div id="tab-stok" class="hv-tab-content">
-        <div class="hv-admin-card">
-          <h2>Kelola Stok Produk</h2>
-          <form id="hvProductForm" class="hv-admin-stack">
+          <h2 id="hvProductFormTitle">Tambah / Edit Produk</h2>
+          <form id="hvProductForm" class="hv-admin-form">
             <input type="hidden" id="hvProductId" />
 
-            <label class="hv-admin-field">
-              <span>Nama Produk / Item</span>
-              <input
-                type="text"
-                id="hvProductName"
-                class="hv-admin-input"
-                placeholder="Contoh: Akun MLBB Collector / Joki Rank"
-                required
-              />
-            </label>
+            <label class="hv-admin-label" for="hvProductName">Nama Produk / Item</label>
+            <input
+              type="text"
+              id="hvProductName"
+              class="hv-admin-input"
+              placeholder="Contoh: Akun MLBB Collector / Tahu Tuna Pacitan"
+              required
+            />
 
             <div class="hv-admin-grid-2">
-              <label class="hv-admin-field">
-                <span>Harga (Rp)</span>
+              <div>
+                <label class="hv-admin-label" for="hvProductPrice">Harga (Rp)</label>
                 <input
                   type="number"
                   id="hvProductPrice"
                   class="hv-admin-input"
-                  min="0"
                   placeholder="150000"
+                  min="0"
                   required
                 />
-              </label>
-
-              <label class="hv-admin-field">
-                <span>Stok</span>
+              </div>
+              <div>
+                <label class="hv-admin-label" for="hvProductStock">Stok (0 = Sold)</label>
                 <input
                   type="number"
                   id="hvProductStock"
                   class="hv-admin-input"
+                  value="1"
                   min="0"
-                  placeholder="1"
                   required
                 />
-              </label>
+              </div>
             </div>
 
-            <label class="hv-admin-field">
-              <span>Status</span>
-              <select id="hvProductStatus" class="hv-admin-input">
-                <option value="tersedia">Tersedia</option>
-                <option value="booked">Booked</option>
-                <option value="habis">Habis</option>
-              </select>
-            </label>
+            <div class="hv-admin-grid-2">
+              <div>
+                <label class="hv-admin-label" for="hvProductCategory">Kategori</label>
+                <input
+                  type="text"
+                  id="hvProductCategory"
+                  class="hv-admin-input"
+                  placeholder="Contoh: akun / kuliner / jasa"
+                />
+              </div>
+              <div>
+                <label class="hv-admin-label" for="hvProductSellerPhone">No. WA Seller (Opsional)</label>
+                <input
+                  type="text"
+                  id="hvProductSellerPhone"
+                  class="hv-admin-input"
+                  placeholder="62812xxxx"
+                />
+              </div>
+            </div>
+
+            <label class="hv-admin-label" for="hvProductImage">URL Gambar (Opsional)</label>
+            <input
+              type="url"
+              id="hvProductImage"
+              class="hv-admin-input"
+              placeholder="https://..."
+            />
+
+            <label class="hv-admin-label" for="hvProductDesc">Deskripsi Singkat (Opsional)</label>
+            <textarea
+              id="hvProductDesc"
+              class="hv-admin-textarea"
+              rows="2"
+              placeholder="Spesifikasi akun atau detail produk..."
+            ></textarea>
 
             <div class="hv-admin-row">
               <button type="submit" class="hv-admin-btn hv-btn-primary">Simpan Produk</button>
-              <button type="button" id="hvClearProductBtn" class="hv-admin-btn hv-btn-secondary">Batal / Bersihkan</button>
+              <button type="button" id="hvClearProductBtn" class="hv-admin-btn hv-btn-secondary">
+                Batal / Bersihkan
+              </button>
             </div>
+            <p id="hvProductStatusMsg" class="hv-admin-muted"></p>
           </form>
-          <p id="hvProductStatusMsg" class="hv-admin-status"></p>
         </div>
 
         <div class="hv-admin-card">
-          <h3>Daftar Stok Produk</h3>
-          <div id="hvProductList" class="hv-admin-list">
-            <p class="hv-admin-muted">Belum ada data produk dimuat.</p>
+          <h2>Daftar Produk Ready</h2>
+          <p class="hv-admin-muted">Produk dengan stok tersedia (stok &gt; 0).</p>
+          <div id="hvReadyProductList" class="hv-admin-list">
+            <p class="hv-admin-muted">Memuat produk ready...</p>
           </div>
         </div>
       </div>
 
-      <!-- Tab 3: Pengaduan -->
-      <div id="tab-pengaduan" class="hv-admin-content">
+      <!-- TAB 2: PRODUK SOLD -->
+      <div id="tab-sold" class="hv-tab-content">
         <div class="hv-admin-card">
-          <h2>Daftar Pengaduan Masuk</h2>
-          <p class="hv-admin-muted">Pantau laporan atau kendala pengguna dan perbarui status penanganannya.</p>
-          <div id="hvComplaintList" class="hv-admin-list">
-            <p class="hv-admin-muted">Belum ada data pengaduan dimuat.</p>
+          <h2>Daftar Produk Sold</h2>
+          <p class="hv-admin-muted">Produk yang sudah terjual (stok = 0). Klik Restock untuk mengembalikan ke Ready.</p>
+          <div id="hvSoldProductList" class="hv-admin-list">
+            <p class="hv-admin-muted">Memuat produk sold...</p>
           </div>
-          <p id="hvComplaintStatusMsg" class="hv-admin-status"></p>
+        </div>
+      </div>
+
+      <!-- TAB 3: ULASAN -->
+      <div id="tab-reviews" class="hv-tab-content">
+        <div class="hv-admin-card">
+          <h2>Ulasan Pembeli</h2>
+          <p class="hv-admin-muted">Daftar ulasan dari tabel <code>reviews</code> di Supabase.</p>
+          <p id="hvReviewStatusMsg" class="hv-admin-muted"></p>
+          <div id="hvReviewList" class="hv-admin-list">
+            <p class="hv-admin-muted">Memuat ulasan...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PENGUMUMAN -->
+      <div id="tab-announcement" class="hv-tab-content">
+        <div class="hv-admin-card">
+          <h2>Pengumuman Beranda</h2>
+          <form id="hvAnnouncementForm" class="hv-admin-form">
+            <label class="hv-admin-label" for="hvAnnouncementText">Isi Pengumuman</label>
+            <textarea
+              id="hvAnnouncementText"
+              class="hv-admin-textarea"
+              rows="3"
+              placeholder="Tulis info promo, jadwal maintenance, atau catatan penting..."
+            ></textarea>
+
+            <label class="hv-admin-check">
+              <input type="checkbox" id="hvAnnouncementActive" />
+              <span>Tampilkan pengumuman di halaman utama</span>
+            </label>
+
+            <div class="hv-admin-row">
+              <button type="submit" class="hv-admin-btn hv-btn-primary">Simpan Pengumuman</button>
+              <button type="button" id="hvResetAnnouncementBtn" class="hv-admin-btn hv-btn-secondary">
+                Reset
+              </button>
+            </div>
+            <p id="hvAnnouncementStatus" class="hv-admin-muted"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
-  <script type="module" src="../../shared/js/layout.js"></script>
-  <script type="module" src="../../shared/js/admin.js"></script>
+  <div id="hv-bottom-nav"></div>
+  <script type="module" src="./shared/js/layout.js"></script>
+  <script type="module" src="./shared/js/admin.js"></script>
 </body>
 </html>
