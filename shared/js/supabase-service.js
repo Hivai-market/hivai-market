@@ -1,20 +1,14 @@
-import { CONFIG } from "./config.js";
+import * as ConfigModule from "./config.js";
 
-const SUPABASE_URL = CONFIG.supabase.url;
-const SUPABASE_ANON_KEY = CONFIG.supabase.anonKey;
+const cfg =
+  ConfigModule.CONFIG ||
+  ConfigModule.config ||
+  ConfigModule.siteConfig ||
+  ConfigModule.default ||
+  ConfigModule;
 
-function headers(prefer = "return=representation") {
-  return {
-    apikey: SUPABASE_ANON_KEY,
-    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    "Content-Type": "application/json",
-    Prefer: prefer,
-  };
-}
-
-function baseUrl(table, query = "") {
-  return `${SUPABASE_URL}/rest/v1/${table}${query ? `?${query}` : ""}`;
-}
+const SUPABASE_URL = cfg?.supabase?.url || cfg?.SUPABASE_URL || "";
+const SUPABASE_ANON_KEY = cfg?.supabase?.anonKey || cfg?.SUPABASE_ANON_KEY || "";
 
 function headers(prefer = "return=representation") {
   return {
@@ -26,6 +20,9 @@ function headers(prefer = "return=representation") {
 }
 
 function baseUrl(table, query = "") {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    throw new Error("Konfigurasi Supabase (url / anonKey) di config.js belum terbaca.");
+  }
   return `${SUPABASE_URL}/rest/v1/${table}${query ? `?${query}` : ""}`;
 }
 
@@ -34,7 +31,10 @@ export async function getAnnouncementSetting() {
     baseUrl("settings", "key=eq.announcement&select=key,value"),
     { headers: headers() }
   );
-  if (!res.ok) throw new Error(`Gagal memuat pengumuman (${res.status})`);
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal memuat pengumuman (${res.status}): ${errText}`);
+  }
   const rows = await res.json();
   if (!rows.length) {
     return { text: "", active: false };
@@ -67,10 +67,16 @@ export async function saveAnnouncementSetting(payload) {
 
 export async function fetchProducts() {
   const res = await fetch(
-    baseUrl("products", "select=id,name,category,price,stock,description,image_url,seller_phone,created_at&order=id.desc"),
+    baseUrl(
+      "products",
+      "select=id,name,category,price,stock,description,image_url,seller_phone,created_at&order=id.desc"
+    ),
     { headers: headers() }
   );
-  if (!res.ok) throw new Error(`Gagal memuat produk (${res.status})`);
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal memuat produk (${res.status}): ${errText}`);
+  }
   return await res.json();
 }
 
