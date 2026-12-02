@@ -1,12 +1,3 @@
-import {
-  getAnnouncementSetting,
-  saveAnnouncementSetting,
-  fetchProducts,
-  createProduct,
-  updateProduct,
-  deleteProduct,
-} from "./supabase-service.js";
-
 const ADMIN_ACCESS_CODE = "hivai2026";
 const COMPLAINTS_STORAGE_KEY = "hv_complaints_data";
 
@@ -30,12 +21,13 @@ function initAuth() {
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (!input) return;
     if (input.value.trim() === ADMIN_ACCESS_CODE) {
       sessionStorage.setItem("hv_admin_auth", "1");
-      msg.textContent = "";
+      if (msg) msg.textContent = "";
       gate.classList.add("hidden");
       panel.classList.remove("hidden");
-    } else {
+    } else if (msg) {
       msg.textContent = "Kode akses salah. Coba lagi.";
     }
   });
@@ -54,6 +46,10 @@ function initTabs() {
   });
 }
 
+async function getService() {
+  return await import("./supabase-service.js");
+}
+
 async function initAnnouncement() {
   const form = document.getElementById("hvAnnouncementForm");
   const textEl = document.getElementById("hvAnnouncementText");
@@ -63,9 +59,11 @@ async function initAnnouncement() {
 
   if (!form || !textEl || !activeEl) return;
 
+  let service = null;
   try {
+    service = await getService();
     if (statusEl) statusEl.textContent = "Memuat pengumuman dari Supabase...";
-    const saved = await getAnnouncementSetting();
+    const saved = await service.getAnnouncementSetting();
     textEl.value = saved.text || "";
     activeEl.checked = Boolean(saved.active);
     if (statusEl) statusEl.textContent = "Terhubung ke Supabase.";
@@ -76,8 +74,9 @@ async function initAnnouncement() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
+      service = service || (await getService());
       if (statusEl) statusEl.textContent = "Menyimpan ke Supabase...";
-      await saveAnnouncementSetting({
+      await service.saveAnnouncementSetting({
         text: textEl.value.trim(),
         active: activeEl.checked,
         updatedAt: new Date().toISOString(),
@@ -91,9 +90,10 @@ async function initAnnouncement() {
   if (resetBtn) {
     resetBtn.addEventListener("click", async () => {
       try {
+        service = service || (await getService());
         textEl.value = "";
         activeEl.checked = false;
-        await saveAnnouncementSetting({ text: "", active: false });
+        await service.saveAnnouncementSetting({ text: "", active: false });
         if (statusEl) statusEl.textContent = "Pengumuman direset di Supabase.";
       } catch (err) {
         if (statusEl) statusEl.textContent = err.message;
@@ -102,7 +102,7 @@ async function initAnnouncement() {
   }
 }
 
-function initProducts() {
+async function initProducts() {
   const form = document.getElementById("hvProductForm");
   const idEl = document.getElementById("hvProductId");
   const nameEl = document.getElementById("hvProductName");
@@ -115,6 +115,7 @@ function initProducts() {
 
   if (!form || !listEl) return;
 
+  let service = null;
   let cachedProducts = [];
 
   function renderList(items) {
@@ -143,8 +144,9 @@ function initProducts() {
 
   async function loadProducts() {
     try {
+      service = service || (await getService());
       if (msgEl) msgEl.textContent = "Memuat stok produk dari Supabase...";
-      cachedProducts = await fetchProducts();
+      cachedProducts = await service.fetchProducts();
       renderList(cachedProducts);
       if (msgEl) msgEl.textContent = `Total produk: ${cachedProducts.length}`;
     } catch (err) {
@@ -165,12 +167,13 @@ function initProducts() {
     };
 
     try {
+      service = service || (await getService());
       if (msgEl) msgEl.textContent = "Menyimpan produk ke Supabase...";
       if (existingId) {
-        await updateProduct(existingId, payload);
+        await service.updateProduct(existingId, payload);
         if (msgEl) msgEl.textContent = "Produk diperbarui di Supabase.";
       } else {
-        await createProduct({
+        await service.createProduct({
           ...payload,
           created_at: new Date().toISOString(),
         });
@@ -210,8 +213,9 @@ function initProducts() {
 
     if (delId) {
       try {
+        service = service || (await getService());
         if (msgEl) msgEl.textContent = "Menghapus produk...";
-        await deleteProduct(delId);
+        await service.deleteProduct(delId);
         await loadProducts();
         if (msgEl) msgEl.textContent = "Produk dihapus dari Supabase.";
       } catch (err) {
@@ -220,7 +224,7 @@ function initProducts() {
     }
   });
 
-  loadProducts();
+  await loadProducts();
 }
 
 function initComplaints() {
@@ -280,10 +284,16 @@ function initComplaints() {
   render();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+function bootAdmin() {
   initAuth();
   initTabs();
+  initComplaints();
   initAnnouncement();
   initProducts();
-  initComplaints();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootAdmin);
+} else {
+  bootAdmin();
+}
