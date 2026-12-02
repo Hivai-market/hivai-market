@@ -71,8 +71,8 @@ export function renderLayout(activeKey = "beranda") {
     { key: "cari", label: "Cari", href: `${root}pages/cari/index.html`, icon: "⌕" },
     { key: "toko-produk", label: "Toko", href: `${root}pages/toko-produk/index.html`, icon: "◈", center: true },
     { key: "riwayat-terjual", label: "Riwayat", href: `${root}pages/riwayat-terjual/index.html`, icon: "◷" },
-    { key: "joki", label: "Joki", href: `${root}pages/joki/index.html`, icon: "⚔" }
-  ];
+        { key: "joki", label: "Suntik Akun", href: `${root}pages/joki/index.html`, icon: "💉" }
+
 
   document.getElementById("hvTopHeader")?.remove();
   document.getElementById("hvDrawerBackdrop")?.remove();
