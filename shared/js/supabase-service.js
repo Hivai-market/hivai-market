@@ -1,5 +1,20 @@
+import { CONFIG } from "./config.js";
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+const SUPABASE_URL = CONFIG.supabase.url;
+const SUPABASE_ANON_KEY = CONFIG.supabase.anonKey;
+
+function headers(prefer = "return=representation") {
+  return {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    "Content-Type": "application/json",
+    Prefer: prefer,
+  };
+}
+
+function baseUrl(table, query = "") {
+  return `${SUPABASE_URL}/rest/v1/${table}${query ? `?${query}` : ""}`;
+}
 
 function headers(prefer = "return=representation") {
   return {
