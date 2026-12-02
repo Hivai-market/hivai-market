@@ -116,3 +116,29 @@ export async function deleteProduct(id) {
     throw new Error(`Gagal menghapus produk (${res.status}): ${errText}`);
   }
 }
+
+export async function fetchReviews() {
+  const res = await fetch(
+    baseUrl(
+      "reviews",
+      "select=id,nama_pembeli,rating,komentar,produk_id,created_at&order=id.desc"
+    ),
+    { headers: headers() }
+  );
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal memuat ulasan (${res.status}): ${errText}`);
+  }
+  return await res.json();
+}
+
+export async function deleteReview(id) {
+  const res = await fetch(baseUrl("reviews", `id=eq.${encodeURIComponent(id)}`), {
+    method: "DELETE",
+    headers: headers("return=minimal"),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal menghapus ulasan (${res.status}): ${errText}`);
+  }
+}
