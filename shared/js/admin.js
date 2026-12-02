@@ -1,22 +1,14 @@
+import {
+  getAnnouncementSetting,
+  saveAnnouncementSetting,
+  fetchProducts,
+  createProduct,
+  updateProduct,
+  deleteProduct,
+} from "./supabase-service.js";
+
 const ADMIN_ACCESS_CODE = "hivai2026";
-const STORAGE_KEYS = {
-  announcement: "hv_announcement_data",
-  products: "hv_products_data",
-  complaints: "hv_complaints_data",
-};
-
-function readStorage(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStorage(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
-}
+const COMPLAINTS_STORAGE_KEY = "hv_complaints_data";
 
 function formatRupiah(num) {
   return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -62,7 +54,7 @@ function initTabs() {
   });
 }
 
-function initAnnouncement() {
+async function initAnnouncement() {
   const form = document.getElementById("hvAnnouncementForm");
   const textEl = document.getElementById("hvAnnouncementText");
   const activeEl = document.getElementById("hvAnnouncementActive");
@@ -71,31 +63,41 @@ function initAnnouncement() {
 
   if (!form || !textEl || !activeEl) return;
 
-  const saved = readStorage(STORAGE_KEYS.announcement, {
-    text: "Selamat datang di Hivai Market — Transaksi aman & terstruktur.",
-    active: true,
-  });
+  try {
+    if (statusEl) statusEl.textContent = "Memuat pengumuman dari Supabase...";
+    const saved = await getAnnouncementSetting();
+    textEl.value = saved.text || "";
+    activeEl.checked = Boolean(saved.active);
+    if (statusEl) statusEl.textContent = "Terhubung ke Supabase.";
+  } catch (err) {
+    if (statusEl) statusEl.textContent = err.message;
+  }
 
-  textEl.value = saved.text || "";
-  activeEl.checked = Boolean(saved.active);
-
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const payload = {
-      text: textEl.value.trim(),
-      active: activeEl.checked,
-      updatedAt: new Date().toISOString(),
-    };
-    writeStorage(STORAGE_KEYS.announcement, payload);
-    if (statusEl) statusEl.textContent = "Pengumuman tersimpan.";
+    try {
+      if (statusEl) statusEl.textContent = "Menyimpan ke Supabase...";
+      await saveAnnouncementSetting({
+        text: textEl.value.trim(),
+        active: activeEl.checked,
+        updatedAt: new Date().toISOString(),
+      });
+      if (statusEl) statusEl.textContent = "Pengumuman tersimpan di Supabase.";
+    } catch (err) {
+      if (statusEl) statusEl.textContent = err.message;
+    }
   });
 
   if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      textEl.value = "";
-      activeEl.checked = false;
-      writeStorage(STORAGE_KEYS.announcement, { text: "", active: false });
-      if (statusEl) statusEl.textContent = "Pengumuman direset.";
+    resetBtn.addEventListener("click", async () => {
+      try {
+        textEl.value = "";
+        activeEl.checked = false;
+        await saveAnnouncementSetting({ text: "", active: false });
+        if (statusEl) statusEl.textContent = "Pengumuman direset di Supabase.";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = err.message;
+      }
     });
   }
 }
@@ -113,10 +115,11 @@ function initProducts() {
 
   if (!form || !listEl) return;
 
-  function renderList() {
-    const items = readStorage(STORAGE_KEYS.products, []);
+  let cachedProducts = [];
+
+  function renderList(items) {
     if (!items.length) {
-      listEl.innerHTML = '<p class="hv-admin-muted">Belum ada produk tersimpan.</p>';
+      listEl.innerHTML = '<p class="hv-admin-muted">Belum ada produk di tabel products.</p>';
       return;
     }
 
@@ -125,8 +128,8 @@ function initProducts() {
         (item) => `
       <div class="hv-admin-item">
         <div>
-          <strong>${item.name}</strong>
-          <div class="hv-admin-muted">${formatRupiah(item.price)} • Stok: ${item.stock} • Status: ${item.status}</div>
+          <strong>${item.name || "-"}</strong>
+          <div class="hv-admin-muted">${formatRupiah(item.price)} • Stok: ${Number(item.stock || 0)} • ${item.category || "umum"}</div>
         </div>
         <div class="hv-admin-row">
           <button type="button" class="hv-admin-btn hv-btn-secondary" data-edit="${item.id}">Edit</button>
@@ -138,28 +141,48 @@ function initProducts() {
       .join("");
   }
 
-  form.addEventListener("submit", (e) => {
+  async function loadProducts() {
+    try {
+      if (msgEl) msgEl.textContent = "Memuat stok produk dari Supabase...";
+      cachedProducts = await fetchProducts();
+      renderList(cachedProducts);
+      if (msgEl) msgEl.textContent = `Total produk: ${cachedProducts.length}`;
+    } catch (err) {
+      listEl.innerHTML = '<p class="hv-admin-muted">Gagal memuat produk.</p>';
+      if (msgEl) msgEl.textContent = err.message;
+    }
+  }
+
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const items = readStorage(STORAGE_KEYS.products, []);
     const existingId = idEl.value.trim();
 
-    const dataItem = {
-      id: existingId || "prd_" + Date.now(),
+    const payload = {
       name: nameEl.value.trim(),
       price: Number(priceEl.value || 0),
       stock: Number(stockEl.value || 0),
-      status: statusEl.value,
+      category: statusEl ? statusEl.value : "akun",
     };
 
-    const nextItems = existingId
-      ? items.map((x) => (x.id === existingId ? dataItem : x))
-      : [dataItem, ...items];
+    try {
+      if (msgEl) msgEl.textContent = "Menyimpan produk ke Supabase...";
+      if (existingId) {
+        await updateProduct(existingId, payload);
+        if (msgEl) msgEl.textContent = "Produk diperbarui di Supabase.";
+      } else {
+        await createProduct({
+          ...payload,
+          created_at: new Date().toISOString(),
+        });
+        if (msgEl) msgEl.textContent = "Produk baru ditambahkan ke Supabase.";
+      }
 
-    writeStorage(STORAGE_KEYS.products, nextItems);
-    form.reset();
-    idEl.value = "";
-    renderList();
-    if (msgEl) msgEl.textContent = existingId ? "Produk diperbarui." : "Produk ditambahkan.";
+      form.reset();
+      idEl.value = "";
+      await loadProducts();
+    } catch (err) {
+      if (msgEl) msgEl.textContent = err.message;
+    }
   });
 
   if (clearBtn) {
@@ -170,30 +193,34 @@ function initProducts() {
     });
   }
 
-  listEl.addEventListener("click", (e) => {
+  listEl.addEventListener("click", async (e) => {
     const editId = e.target.dataset.edit;
     const delId = e.target.dataset.del;
-    const items = readStorage(STORAGE_KEYS.products, []);
 
     if (editId) {
-      const target = items.find((x) => x.id === editId);
+      const target = cachedProducts.find((x) => String(x.id) === String(editId));
       if (!target) return;
       idEl.value = target.id;
-      nameEl.value = target.name;
-      priceEl.value = target.price;
-      stockEl.value = target.stock;
-      statusEl.value = target.status;
+      nameEl.value = target.name || "";
+      priceEl.value = target.price ?? 0;
+      stockEl.value = target.stock ?? 0;
+      if (statusEl && target.category) statusEl.value = target.category;
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     if (delId) {
-      const filtered = items.filter((x) => x.id !== delId);
-      writeStorage(STORAGE_KEYS.products, filtered);
-      renderList();
-      if (msgEl) msgEl.textContent = "Produk dihapus.";
+      try {
+        if (msgEl) msgEl.textContent = "Menghapus produk...";
+        await deleteProduct(delId);
+        await loadProducts();
+        if (msgEl) msgEl.textContent = "Produk dihapus dari Supabase.";
+      } catch (err) {
+        if (msgEl) msgEl.textContent = err.message;
+      }
     }
   });
 
-  renderList();
+  loadProducts();
 }
 
 function initComplaints() {
@@ -201,8 +228,20 @@ function initComplaints() {
   const msgEl = document.getElementById("hvComplaintStatusMsg");
   if (!listEl) return;
 
+  function readComplaints() {
+    try {
+      return JSON.parse(localStorage.getItem(COMPLAINTS_STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function writeComplaints(items) {
+    localStorage.setItem(COMPLAINTS_STORAGE_KEY, JSON.stringify(items));
+  }
+
   function render() {
-    const items = readStorage(STORAGE_KEYS.complaints, []);
+    const items = readComplaints();
     if (!items.length) {
       listEl.innerHTML = '<p class="hv-admin-muted">Belum ada pengaduan masuk.</p>';
       return;
@@ -232,9 +271,8 @@ function initComplaints() {
     const nextStatus = e.target.dataset.compStatus;
     if (!id || !nextStatus) return;
 
-    const items = readStorage(STORAGE_KEYS.complaints, []);
-    const updated = items.map((c) => (c.id === id ? { ...c, status: nextStatus } : c));
-    writeStorage(STORAGE_KEYS.complaints, updated);
+    const updated = readComplaints().map((c) => (c.id === id ? { ...c, status: nextStatus } : c));
+    writeComplaints(updated);
     render();
     if (msgEl) msgEl.textContent = `Status pengaduan diubah ke "${nextStatus}".`;
   });
