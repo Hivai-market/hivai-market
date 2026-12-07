@@ -253,21 +253,30 @@ body {
   font-size: 0.86rem;
   font-weight: 600;
   letter-spacing: 0.2px;
-  line-height: 1.4;
+  line-height: 1.45;
   padding: 10px 14px;
   min-height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
 }
 
-/* Kursor berkedip untuk efek mengetik */
-.hv-typing-cursor {
+.hv-announcement-text {
+  display: inline;
+  word-break: break-word;
+}
+
+/* Kursor berkedip tepat di ujung karakter terakhir */
+.hv-announcement-text::after {
+  content: "|";
   display: inline-block;
   margin-left: 2px;
   color: #7dd3fc;
   font-weight: 700;
   animation: hvCursorBlink 0.75s steps(1) infinite;
+}
+
+/* Sembunyikan kursor saat sudah selesai mengetik (opsional) */
+.hv-announcement-text.is-done::after {
+  display: none;
 }
 
 @keyframes hvCursorBlink {
