@@ -69,6 +69,7 @@ async function initAnnouncement() {
   const activeEl = document.getElementById("hvAnnouncementActive");
   const resetBtn = document.getElementById("hvResetAnnouncementBtn");
   const statusEl = document.getElementById("hvAnnouncementStatus");
+  const submitBtn = form?.querySelector('button[type="submit"]');
 
   if (!form || !textEl || !activeEl) return;
 
@@ -86,6 +87,7 @@ async function initAnnouncement() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (submitBtn) submitBtn.disabled = true;
     try {
       service = service || (await getService());
       if (statusEl) statusEl.textContent = "Menyimpan ke Supabase...";
@@ -97,19 +99,28 @@ async function initAnnouncement() {
       if (statusEl) statusEl.textContent = "Pengumuman tersimpan di Supabase.";
     } catch (err) {
       if (statusEl) statusEl.textContent = err.message;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 
   if (resetBtn) {
     resetBtn.addEventListener("click", async () => {
+      resetBtn.disabled = true;
       try {
         service = service || (await getService());
         textEl.value = "";
         activeEl.checked = false;
-        await service.saveAnnouncementSetting({ text: "", active: false });
+        await service.saveAnnouncementSetting({
+          text: "",
+          active: false,
+          updatedAt: new Date().toISOString(),
+        });
         if (statusEl) statusEl.textContent = "Pengumuman direset di Supabase.";
       } catch (err) {
         if (statusEl) statusEl.textContent = err.message;
+      } finally {
+        resetBtn.disabled = false;
       }
     });
   }
