@@ -235,3 +235,42 @@ body {
   font-weight: 700;
   letter-spacing: 0.6px;
 }
+/* Utility hidden */
+.hidden {
+  display: none !important;
+}
+
+/* Bar Pengumuman Full-Width (Gaya Banner Cyan Gelap) */
+#hvAnnouncement,
+.hv-announcement-bar {
+  width: 100%;
+  background: linear-gradient(180deg, #071324 0%, #09182d 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.45);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.55);
+  box-shadow: 0 4px 16px rgba(2, 6, 23, 0.55);
+  color: #38bdf8;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+  padding: 10px 14px;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kursor berkedip untuk efek mengetik */
+.hv-typing-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: #7dd3fc;
+  font-weight: 700;
+  animation: hvCursorBlink 0.75s steps(1) infinite;
+}
+
+@keyframes hvCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
