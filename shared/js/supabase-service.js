@@ -40,11 +40,17 @@ export async function getAnnouncementSetting() {
     return { text: "", active: false };
   }
   try {
-    return JSON.parse(rows[0].value);
+    const parsed = JSON.parse(rows[0].value);
+    return {
+      text: typeof parsed?.text === "string" ? parsed.text : "",
+      active: Boolean(parsed?.active),
+    };
   } catch {
-    return { text: rows[0].value || "", active: Boolean(rows[0].value) };
+    const raw = String(rows[0].value || "");
+    return { text: raw, active: Boolean(raw.trim()) };
   }
 }
+
 
 export async function saveAnnouncementSetting(payload) {
   const body = [
