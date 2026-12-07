@@ -16,26 +16,63 @@
     <!-- konten halaman lainnya -->
 
 
-    <!-- 1. Hero Section Dinamis -->
-    <section class="hv-section hv-hero" id="sec-hero">
-      <div>
-        <span class="hv-badge" id="heroBadge">HIVAI MARKET</span>
-        <h1 class="hv-hero-title" id="heroTitle">CARI AKUN & LAYANAN AMAN</h1>
-        <p class="hv-section-sub" id="heroSubtitle">
-          Platform terstruktur untuk katalog akun, joki, rekber, dan informasi transparan.
-        </p>
-        <div class="hv-btn-row">
-          <a href="#sec-budget-filter" class="hv-btn hv-btn-primary">Cari Akun Sekarang</a>
-          <a href="./pages/toko-produk/index.html" class="hv-btn hv-btn-outline">Toko Produk</a>
-          <a href="./pages/jual-akun/index.html" class="hv-btn hv-btn-outline">Jual Akun</a>
+        <!-- 1. Hero Section Dinamis -->
+    <section class="hv-hero-card" aria-label="Banner Utama Hivai Market">
+      <!-- Awan mendung & rintik hujan di pojok kanan atas -->
+      <svg class="hv-hero-cloud" viewBox="0 0 140 84" fill="none" aria-hidden="true">
+        <path
+          d="M34 54H104C116.7 54 127 44.6 127 33C127 22.1 118.1 13.1 106.6 12.1C102.5 5.3 94.7 1 85.5 1C73.8 1 63.9 8.6 61.1 19C58.2 17.7 54.9 17 51.4 17C39.2 17 29.4 26.2 29.4 37.5C29.4 39.2 29.6 40.8 30 42.3C22.4 43.4 17 48.5 17 54C17 54 24.5 54 34 54Z"
+          fill="#1e3a5f"
+          stroke="rgba(125, 211, 252, 0.45)"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <line x1="48" y1="62" x2="43" y2="75" stroke="rgba(125, 211, 252, 0.55)" stroke-width="2" stroke-linecap="round" />
+        <line x1="72" y1="62" x2="67" y2="78" stroke="rgba(125, 211, 252, 0.45)" stroke-width="2" stroke-linecap="round" />
+        <line x1="96" y1="62" x2="91" y2="74" stroke="rgba(125, 211, 252, 0.55)" stroke-width="2" stroke-linecap="round" />
+      </svg>
+
+      <!-- 1. Badge miring aksen kuning kuningan -->
+      <div class="hv-hero-badge">CHECKOUT DI WEB ATAU CULIK ADMIN REKBER KESAYANGANMU</div>
+
+      <!-- Konten 2 kolom: kiri teks, kanan ilustrasi -->
+      <div class="hv-hero-grid">
+        <div class="hv-hero-content">
+          <!-- 2. Judul utama + garis coretan di bawah hurufnya -->
+          <h1 id="hvHeroTitle" class="hv-hero-title">
+            TOKO AKUN<br />
+            MOBILE LEGEND &amp;<br />
+            SUNTIK FOLLOWERS
+          </h1>
+          <div class="hv-hero-underline"></div>
+
+          <!-- 3. Deskripsi kebutuhan & dompet mungil -->
+          <p id="hvHeroDesc" class="hv-hero-desc">
+            Cari kebutuhanmu, kualitas toko kami sangat ramah bagi isi dompet mungilmu.
+          </p>
+
+          <!-- 4. Penegasan gaspoll juragan -->
+          <p id="hvHeroSubcta" class="hv-hero-subcta">
+            Gaspoll juragan!
+          </p>
+        </div>
+
+        <div class="hv-hero-media">
+          <img
+            id="hvHeroImg"
+            src="./assets/file_0000000014c082118c0dcabb275bd7bf.png"
+            alt="Maskot Hivai Market"
+            class="hv-hero-img"
+          />
         </div>
       </div>
-      <div>
-        <!-- Tempat otak-atik maskot / gambar hero: ganti blok ini dengan <img src="./shared/assets/images/..." /> jika file sudah ada -->
-        <div id="heroImagePlaceholder" class="hv-hero-placeholder">
-          <span>MASKOT HIVAI</span>
-        </div>
-      </div>
+
+      <!-- Tombol CTA utama (link sementara sampai halaman produk siap) -->
+      <a id="hvHeroBtn" href="#katalog" class="hv-hero-cta">
+        <span class="hv-hero-cta-icon">🛒</span>
+        <span class="hv-hero-cta-divider">|</span>
+        <span class="hv-hero-cta-label">CARI KEBUTUHANMU</span>
+      </a>
     </section>
 
     <!-- 2. Penjelasan Singkat Hivai -->
