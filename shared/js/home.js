@@ -1,11 +1,27 @@
 // shared/js/home.js
 import { renderLayout } from "./layout.js";
-import { SupabaseService } from "./supabase-service.js";
-import { HIVAI_CONFIG } from "./config.js";
+import { getAnnouncementSetting } from "./supabase-service.js";
 
 renderLayout("home");
 
 let allProducts = [];
+
+function renderAnnouncement(announcement) {
+  const ann = document.getElementById("hvAnnouncement");
+  if (!ann) return;
+
+  const text = (announcement?.text || "").trim();
+  const isActive = Boolean(announcement?.active);
+
+  if (!isActive || !text) {
+    ann.textContent = "";
+    ann.classList.add("hidden");
+    return;
+  }
+
+  ann.textContent = text;
+  ann.classList.remove("hidden");
+}
 
 function formatRupiah(num) {
   const n = Number(num || 0);
@@ -15,6 +31,7 @@ function formatRupiah(num) {
 function isProductReady(item) {
   return Number(item.stock ?? 0) > 0;
 }
+
 
 function renderStats(products, reviews) {
   const readyCount = products.filter(isProductReady).length;
@@ -135,40 +152,22 @@ function renderReviews(reviews) {
 }
 
 async function initHome() {
-  const [settings, products, reviews] = await Promise.all([
-    SupabaseService.getSettings(),
-    SupabaseService.getProducts(),
-    SupabaseService.getReviews()
-  ]);
+  const annEl = document.getElementById("hvAnnouncement");
 
-  allProducts = products;
+  try {
+    const announcement = await getAnnouncementSetting();
+    renderAnnouncement(announcement);
+  } catch (err) {
+    console.warn("Gagal memuat pengumuman:", err);
+    if (annEl) {
+      annEl.textContent = "";
+      annEl.classList.add("hidden");
+    }
+  }
 
-  // Apply settings dinamis
-  const ann = document.getElementById("hvAnnouncement");
-  if (ann) ann.textContent = settings.announcement_text;
-
-  const badge = document.getElementById("heroBadge");
-  const title = document.getElementById("heroTitle");
-  const sub = document.getElementById("heroSubtitle");
-  const img = document.getElementById("heroImage");
-  const priceNote = document.getElementById("priceGuideNote");
-
-  if (badge) badge.textContent = settings.hero_badge;
-  if (title) title.textContent = settings.hero_title;
-  if (sub) sub.textContent = settings.hero_subtitle;
-  if (img && settings.hero_image) img.src = settings.hero_image;
-  if (priceNote) priceNote.textContent = settings.price_guide_note;
-
-  const csTele = document.getElementById("btnCsTele");
-  const mediaTele = document.getElementById("btnMediaTele");
-  const mediaWa = document.getElementById("btnMediaWa");
-  if (csTele) csTele.href = HIVAI_CONFIG.contacts.telegramCs;
-  if (mediaTele) mediaTele.href = HIVAI_CONFIG.contacts.telegramCs;
-  if (mediaWa) mediaWa.href = `https://wa.me/${HIVAI_CONFIG.contacts.whatsapp}`;
-
-  renderStats(allProducts, reviews);
+  renderStats([], []);
   renderFilteredProducts();
-  renderReviews(reviews);
+  renderReviews([]);
 
   document.getElementById("filterBudget")?.addEventListener("change", renderFilteredProducts);
   document.getElementById("filterSkinKeyword")?.addEventListener("input", renderFilteredProducts);
