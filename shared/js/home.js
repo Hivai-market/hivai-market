@@ -27,23 +27,24 @@ function renderAnnouncement(announcement) {
   }
 
   ann.classList.remove("hidden");
-  ann.innerHTML = `<span class="hv-announcement-text"></span><span class="hv-typing-cursor">|</span>`;
+  ann.innerHTML = `<span class="hv-announcement-text"></span>`;
 
   const textSpan = ann.querySelector(".hv-announcement-text");
   let index = 0;
-  const speed = 42; // kecepatan ketik (ms per huruf, makin kecil makin cepat)
+  const speed = 35; // sedikit lebih gesit untuk teks panjang
 
   function typeNextChar() {
     if (index < text.length) {
       textSpan.textContent += text.charAt(index);
       index++;
       announcementTypingTimer = setTimeout(typeNextChar, speed);
+    } else {
+      textSpan.classList.add("is-done");
     }
   }
 
   typeNextChar();
 }
-
 
 function formatRupiah(num) {
   const n = Number(num || 0);
