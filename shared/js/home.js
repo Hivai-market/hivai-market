@@ -6,22 +6,44 @@ renderLayout("home");
 
 let allProducts = [];
 
+let announcementTypingTimer = null;
+
 function renderAnnouncement(announcement) {
   const ann = document.getElementById("hvAnnouncement");
   if (!ann) return;
+
+  if (announcementTypingTimer) {
+    clearTimeout(announcementTypingTimer);
+    announcementTypingTimer = null;
+  }
 
   const text = (announcement?.text || "").trim();
   const isActive = Boolean(announcement?.active);
 
   if (!isActive || !text) {
-    ann.textContent = "";
+    ann.innerHTML = "";
     ann.classList.add("hidden");
     return;
   }
 
-  ann.textContent = text;
   ann.classList.remove("hidden");
+  ann.innerHTML = `<span class="hv-announcement-text"></span><span class="hv-typing-cursor">|</span>`;
+
+  const textSpan = ann.querySelector(".hv-announcement-text");
+  let index = 0;
+  const speed = 42; // kecepatan ketik (ms per huruf, makin kecil makin cepat)
+
+  function typeNextChar() {
+    if (index < text.length) {
+      textSpan.textContent += text.charAt(index);
+      index++;
+      announcementTypingTimer = setTimeout(typeNextChar, speed);
+    }
+  }
+
+  typeNextChar();
 }
+
 
 function formatRupiah(num) {
   const n = Number(num || 0);
