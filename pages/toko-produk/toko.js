@@ -1,4 +1,6 @@
-import { fetchProducts } from "../../shared/js/supabase-service.js";
+import { fetchProducts, getTokoAnnouncementSetting } from "../../shared/js/supabase-service.js";
+
+let tokoAnnouncementTypingTimer = null;
 
 function formatRupiah(num) {
   return "Rp " + Number(num || 0).toLocaleString("id-ID");
@@ -10,6 +12,58 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function renderTokoAnnouncement(announcement) {
+  const ann = document.getElementById("hvTokoAnnouncement");
+  if (!ann) return;
+
+  if (tokoAnnouncementTypingTimer) {
+    clearTimeout(tokoAnnouncementTypingTimer);
+    tokoAnnouncementTypingTimer = null;
+  }
+
+  const text = (announcement?.text || "").trim();
+  const isActive = Boolean(announcement?.active);
+
+  if (!isActive || !text) {
+    ann.innerHTML = "";
+    ann.classList.add("hidden");
+    return;
+  }
+
+  ann.classList.remove("hidden");
+  ann.innerHTML = `<span class="hv-announcement-text"></span>`;
+
+  const textSpan = ann.querySelector(".hv-announcement-text");
+  let index = 0;
+  const speed = 35;
+
+  function typeNextChar() {
+    if (index < text.length) {
+      textSpan.textContent += text.charAt(index);
+      index++;
+      tokoAnnouncementTypingTimer = setTimeout(typeNextChar, speed);
+    } else {
+      textSpan.classList.add("is-done");
+    }
+  }
+
+  typeNextChar();
+}
+
+async function loadTokoAnnouncement() {
+  const annEl = document.getElementById("hvTokoAnnouncement");
+  try {
+    const announcement = await getTokoAnnouncementSetting();
+    renderTokoAnnouncement(announcement);
+  } catch (err) {
+    console.warn("Gagal memuat pengumuman toko produk:", err);
+    if (annEl) {
+      annEl.innerHTML = "";
+      annEl.classList.add("hidden");
+    }
+  }
 }
 
 function renderCard(item) {
@@ -28,6 +82,8 @@ function renderCard(item) {
 }
 
 export async function initTokoPage() {
+  loadTokoAnnouncement();
+
   const listEl = document.getElementById("hvTokoList");
   const statusEl = document.getElementById("hvTokoStatus");
 
@@ -50,4 +106,4 @@ export async function initTokoPage() {
     listEl.innerHTML = `<p class="hv-toko-empty">Gagal memuat katalog produk.</p>`;
     if (statusEl) statusEl.textContent = err.message || "Terjadi kesalahan saat memuat data.";
   }
-      }
+}
