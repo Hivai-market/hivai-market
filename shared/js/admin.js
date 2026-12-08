@@ -125,6 +125,68 @@ async function initAnnouncement() {
     });
   }
 }
+async function initTokoAnnouncement() {
+  const form = document.getElementById("hvTokoAnnouncementForm");
+  const textEl = document.getElementById("hvTokoAnnouncementText");
+  const activeEl = document.getElementById("hvTokoAnnouncementActive");
+  const resetBtn = document.getElementById("hvResetTokoAnnouncementBtn");
+  const statusEl = document.getElementById("hvTokoAnnouncementStatus");
+  const submitBtn = form?.querySelector('button[type="submit"]');
+
+  if (!form || !textEl || !activeEl) return;
+
+  let service = null;
+  try {
+    service = await getService();
+    if (statusEl) statusEl.textContent = "Memuat pengumuman toko dari Supabase...";
+    const saved = await service.getTokoAnnouncementSetting();
+    textEl.value = saved.text || "";
+    activeEl.checked = Boolean(saved.active);
+    if (statusEl) statusEl.textContent = "Terhubung ke Supabase.";
+  } catch (err) {
+    if (statusEl) statusEl.textContent = err.message;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      service = service || (await getService());
+      if (statusEl) statusEl.textContent = "Menyimpan pengumuman toko...";
+      await service.saveTokoAnnouncementSetting({
+        text: textEl.value.trim(),
+        active: activeEl.checked,
+        updatedAt: new Date().toISOString(),
+      });
+      if (statusEl) statusEl.textContent = "Pengumuman toko tersimpan di Supabase.";
+    } catch (err) {
+      if (statusEl) statusEl.textContent = err.message;
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener("click", async () => {
+      resetBtn.disabled = true;
+      try {
+        service = service || (await getService());
+        textEl.value = "";
+        activeEl.checked = false;
+        await service.saveTokoAnnouncementSetting({
+          text: "",
+          active: false,
+          updatedAt: new Date().toISOString(),
+        });
+        if (statusEl) statusEl.textContent = "Pengumuman toko direset di Supabase.";
+      } catch (err) {
+        if (statusEl) statusEl.textContent = err.message;
+      } finally {
+        resetBtn.disabled = false;
+      }
+    });
+  }
+}
 
 async function initProducts() {
   const form = document.getElementById("hvProductForm");
@@ -388,12 +450,21 @@ async function initReviews() {
 }
 
 function bootAdmin() {
+
   initAuth();
+
   initTabs();
+
   initAnnouncement();
+
+  initTokoAnnouncement();
+
   initProducts();
+
   initReviews();
+
 }
+
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", bootAdmin);
