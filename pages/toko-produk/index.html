@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko - HIVAI MARKET</title>
+  <link rel="stylesheet" href="../../shared/css/global.css" />
+  <link rel="stylesheet" href="./toko.css" />
+</head>
+<body>
+  <main class="hv-toko-main">
+    <section class="hv-toko-head">
+      <h1>Katalog Akun Ready</h1>
+      <p id="hvTokoStatus">Memuat stok produk...</p>
+    </section>
+
+    <section id="hvTokoList" class="hv-toko-grid"></section>
+  </main>
+
+  <script type="module">
+    import { renderLayout } from "../../shared/js/layout.js";
+    import { initTokoPage } from "./toko.js";
+
+    renderLayout("toko-produk");
+    initTokoPage();
+  </script>
+</body>
+</html>
