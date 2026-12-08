@@ -100,6 +100,9 @@ export async function createProduct(item) {
 }
 
 export async function updateProduct(id, item) {
+  if (!id) {
+    throw new Error("ID produk tidak ditemukan untuk diperbarui.");
+  }
   const res = await fetch(baseUrl("products", `id=eq.${encodeURIComponent(id)}`), {
     method: "PATCH",
     headers: headers(),
@@ -111,6 +114,7 @@ export async function updateProduct(id, item) {
   }
   return await res.json();
 }
+
 
 export async function deleteProduct(id) {
   const res = await fetch(baseUrl("products", `id=eq.${encodeURIComponent(id)}`), {
