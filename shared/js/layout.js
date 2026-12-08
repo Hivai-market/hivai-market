@@ -18,11 +18,8 @@ try {
 
 function getRootPrefix() {
   const path = window.location.pathname;
-  const idx = path.indexOf("/pages/");
-  if (idx !== -1) {
-    const afterPages = path.slice(idx + "/pages/".length);
-    const segments = afterPages.split("/").filter(Boolean);
-    return "../".repeat(Math.max(segments.length, 1));
+  if (path.includes("/pages/")) {
+    return "../../";
   }
   return "./";
 }
