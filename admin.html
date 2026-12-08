@@ -172,7 +172,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: PENGUMUMAN -->
+            <!-- TAB 4: PENGUMUMAN -->
       <div id="tab-announcement" class="hv-tab-content">
         <div class="hv-admin-card">
           <h2>Pengumuman Beranda</h2>
@@ -197,6 +197,34 @@
               </button>
             </div>
             <p id="hvAnnouncementStatus" class="hv-admin-muted"></p>
+          </form>
+        </div>
+
+        <!-- Kartu Terpisah: Pengumuman Khusus Halaman Toko Produk -->
+        <div class="hv-admin-card" style="margin-top: 16px;">
+          <h2>Pengumuman Toko Produk</h2>
+          <p class="hv-admin-muted">Tampil khusus di halaman <code>pages/toko-produk</code> dengan gaya dan animasi ketikan yang sama.</p>
+          <form id="hvTokoAnnouncementForm" class="hv-admin-form">
+            <label class="hv-admin-label" for="hvTokoAnnouncementText">Isi Pengumuman Toko</label>
+            <textarea
+              id="hvTokoAnnouncementText"
+              class="hv-admin-textarea"
+              rows="3"
+              placeholder="Contoh: Ready stok akun MLBB & promo rekber hari ini..."
+            ></textarea>
+
+            <label class="hv-admin-check">
+              <input type="checkbox" id="hvTokoAnnouncementActive" />
+              <span>Tampilkan pengumuman di halaman toko produk</span>
+            </label>
+
+            <div class="hv-admin-row">
+              <button type="submit" class="hv-admin-btn hv-btn-primary">Simpan Pengumuman Toko</button>
+              <button type="button" id="hvResetTokoAnnouncementBtn" class="hv-admin-btn hv-btn-secondary">
+                Reset
+              </button>
+            </div>
+            <p id="hvTokoAnnouncementStatus" class="hv-admin-muted"></p>
           </form>
         </div>
       </div>
