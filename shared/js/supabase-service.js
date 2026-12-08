@@ -70,6 +70,49 @@ export async function saveAnnouncementSetting(payload) {
   }
   return await res.json();
 }
+export async function getTokoAnnouncementSetting() {
+  const res = await fetch(
+    baseUrl("settings", "key=eq.announcement_toko&select=key,value"),
+    { headers: headers() }
+  );
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal memuat pengumuman toko (${res.status}): ${errText}`);
+  }
+  const rows = await res.json();
+  if (!rows.length) {
+    return { text: "", active: false };
+  }
+  try {
+    const parsed = JSON.parse(rows[0].value);
+    return {
+      text: typeof parsed?.text === "string" ? parsed.text : "",
+      active: Boolean(parsed?.active),
+    };
+  } catch {
+    const raw = String(rows[0].value || "");
+    return { text: raw, active: Boolean(raw.trim()) };
+  }
+}
+
+export async function saveTokoAnnouncementSetting(payload) {
+  const body = [
+    {
+      key: "announcement_toko",
+      value: JSON.stringify(payload),
+    },
+  ];
+  const res = await fetch(baseUrl("settings", "on_conflict=key"), {
+    method: "POST",
+    headers: headers("resolution=merge-duplicates,return=representation"),
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal menyimpan pengumuman toko (${res.status}): ${errText}`);
+  }
+  return await res.json();
+}
 
 export async function fetchProducts() {
   const res = await fetch(
