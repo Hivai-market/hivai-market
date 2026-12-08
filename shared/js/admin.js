@@ -12,6 +12,11 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function formatMultilineText(str) {
+  return escapeHtml(str ?? "").replace(/\r?\n/g, "<br>");
+}
+
+
 function renderStars(rating) {
   const val = Math.max(1, Math.min(5, Number(rating || 5)));
   return "★".repeat(val) + "☆".repeat(5 - val);
@@ -234,7 +239,7 @@ async function initProducts() {
           <div class="hv-admin-muted">
             ${formatRupiah(item.price)} • Stok: ${Number(item.stock || 0)} • ${escapeHtml(item.category || "umum")}
           </div>
-          ${item.description ? `<div class="hv-admin-muted">${escapeHtml(item.description)}</div>` : ""}
+                    ${item.description ? `<div class="hv-admin-muted" style="white-space: pre-line; line-height: 1.45;">${formatMultilineText(item.description)}</div>` : ""}
         </div>
         <div class="hv-admin-row">
           ${quickActionBtn}
