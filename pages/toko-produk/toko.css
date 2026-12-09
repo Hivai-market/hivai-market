@@ -21,9 +21,17 @@
 
 .hv-toko-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
+
+@media (min-width: 640px) {
+  .hv-toko-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+  }
+}
+
 
 .hv-toko-card {
   background: rgba(15, 23, 42, 0.85);
@@ -37,17 +45,17 @@
 .hv-toko-img {
   width: 100%;
   height: auto;
-  max-height: 360px;
+  max-height: 220px;
   object-fit: contain;
   background: rgba(2, 6, 23, 0.55);
   display: block;
 }
 
 .hv-toko-body {
-  padding: 12px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .hv-toko-cat {
@@ -59,21 +67,22 @@
 
 .hv-toko-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.88rem;
+  line-height: 1.25;
 }
 
 .hv-toko-price {
   margin: 0;
+  font-size: 0.92rem;
   font-weight: 700;
   color: #38bdf8;
 }
 
 .hv-toko-desc,
 .hv-toko-stock {
-  margin: 0;
-  font-size: 0.84rem;
-  opacity: 0.88;
+  display: none;
 }
+
 
 .hv-toko-desc {
   white-space: pre-line;
