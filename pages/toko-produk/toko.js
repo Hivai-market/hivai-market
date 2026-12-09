@@ -79,12 +79,11 @@ function renderCard(item) {
         <span class="hv-toko-cat">${escapeHtml(item.category || "umum")}</span>
         <h2 class="hv-toko-title">${escapeHtml(item.name || "-")}</h2>
         <p class="hv-toko-price">${formatRupiah(item.price)}</p>
-        ${item.description ? `<p class="hv-toko-desc">${formatMultilineText(item.description)}</p>` : ""}
-        <p class="hv-toko-stock">Stok: ${Number(item.stock || 0)}</p>
       </div>
     </article>
   `;
 }
+
 
 export async function initTokoPage() {
   loadTokoAnnouncement();
