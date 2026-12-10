@@ -93,6 +93,67 @@ function renderCard(item) {
     </article>
   `;
 }
+let allReadyProducts = [];
+let activeTierFilter = "all";
+let activeRoleFilter = "all";
+
+function matchRoleFilter(item, roleKey) {
+  if (!roleKey || roleKey === "all") return true;
+  const haystack = `${item?.name || ""} ${item?.description || ""} ${item?.category || ""}`.toLowerCase();
+  return haystack.includes(roleKey.toLowerCase());
+}
+
+function applyTokoFilters() {
+  const listEl = document.getElementById("hvTokoList");
+  const statusEl = document.getElementById("hvTokoStatus");
+  if (!listEl) return;
+
+  const filtered = allReadyProducts.filter((item) => {
+    const tier = getTierByPrice(item.price);
+    const tierMatch = activeTierFilter === "all" || tier.key === activeTierFilter;
+    const roleMatch = matchRoleFilter(item, activeRoleFilter);
+    return tierMatch && roleMatch;
+  });
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<p class="hv-toko-empty">Tidak ada produk yang cocok dengan filter ini.</p>`;
+  } else {
+    listEl.innerHTML = filtered.map(renderCard).join("");
+  }
+
+  if (statusEl) {
+    statusEl.textContent = `Menampilkan ${filtered.length} dari ${allReadyProducts.length} produk ready`;
+  }
+}
+
+function bindTokoFilterEvents() {
+  const tierBar = document.getElementById("hvTierFilterBar");
+  const roleBar = document.getElementById("hvRoleFilterBar");
+
+  if (tierBar) {
+    tierBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-tier]");
+      if (!btn) return;
+      activeTierFilter = btn.dataset.tier || "all";
+      tierBar.querySelectorAll("[data-tier]").forEach((el) => {
+        el.classList.toggle("is-active", el === btn);
+      });
+      applyTokoFilters();
+    });
+  }
+
+  if (roleBar) {
+    roleBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-role]");
+      if (!btn) return;
+      activeRoleFilter = btn.dataset.role || "all";
+      roleBar.querySelectorAll("[data-role]").forEach((el) => {
+        el.classList.toggle("is-active", el === btn);
+      });
+      applyTokoFilters();
+    });
+  }
+}
 
 export async function initTokoPage() {
   loadTokoAnnouncement();
@@ -112,9 +173,10 @@ export async function initTokoPage() {
       if (statusEl) statusEl.textContent = "0 produk ready";
       return;
     }
-
-    listEl.innerHTML = readyProducts.map(renderCard).join("");
-    if (statusEl) statusEl.textContent = `Menampilkan ${readyProducts.length} produk ready`;
+        allReadyProducts = readyProducts;
+    bindTokoFilterEvents();
+    applyTokoFilters();
+  
   } catch (err) {
     listEl.innerHTML = `<p class="hv-toko-empty">Gagal memuat katalog produk.</p>`;
     if (statusEl) statusEl.textContent = err.message || "Terjadi kesalahan saat memuat data.";
