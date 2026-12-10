@@ -17,6 +17,25 @@
       <p id="hvTokoStatus">Memuat stok produk...</p>
     </section>
 
+    <div id="hvTokoFilters" class="hv-toko-filters">
+      <div id="hvTierFilterBar" class="hv-filter-row" aria-label="Filter tier harga">
+        <button type="button" class="hv-filter-btn is-active" data-tier="all">Semua</button>
+        <button type="button" class="hv-filter-btn" data-tier="junior">Junior (&le;100rb)</button>
+        <button type="button" class="hv-filter-btn" data-tier="beginner">Beginner (&le;300rb)</button>
+        <button type="button" class="hv-filter-btn" data-tier="gold">Gold (&le;500rb)</button>
+        <button type="button" class="hv-filter-btn" data-tier="supreme">Supreme (&gt;500rb)</button>
+      </div>
+
+      <div id="hvRoleFilterBar" class="hv-filter-row" aria-label="Filter role akun">
+        <button type="button" class="hv-filter-btn is-active" data-role="all">Semua Role</button>
+        <button type="button" class="hv-filter-btn" data-role="exp">EXP Lane</button>
+        <button type="button" class="hv-filter-btn" data-role="gold lane">Gold Lane</button>
+        <button type="button" class="hv-filter-btn" data-role="jungle">Jungle</button>
+        <button type="button" class="hv-filter-btn" data-role="mid">Mid Lane</button>
+        <button type="button" class="hv-filter-btn" data-role="roam">Roam</button>
+      </div>
+    </div>
+
     <section id="hvTokoList" class="hv-toko-grid"></section>
   </main>
 
