@@ -92,64 +92,192 @@
 .hv-toko-empty {
   opacity: 0.8;
 }
-/* Junior: <= Rp 100.000 (Coklat) */
+.hv-toko-card {
+  position: relative;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Badge Tier di ujung kiri atas */
+.hv-tier-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 4;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Animasi kilau (shimmer) */
+@keyframes hvShineSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+  }
+}
+
+@keyframes hvSupremeBorderShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* JUNIOR: <= Rp 100.000 (Coklat) */
 .hv-toko-card.hv-tier-junior {
-  background: linear-gradient(165deg, rgba(69, 39, 23, 0.92), rgba(28, 16, 11, 0.95));
-  border-color: rgba(217, 119, 6, 0.45);
-  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.25);
+  background: linear-gradient(165deg, rgba(78, 44, 24, 0.94), rgba(28, 15, 10, 0.97));
+  border-color: rgba(217, 119, 6, 0.55);
+  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.28);
+}
+.hv-tier-junior .hv-tier-badge {
+  background: linear-gradient(135deg, #92400e, #b45309);
+  color: #fef3c7;
+  border: 1px solid rgba(251, 191, 36, 0.45);
 }
 .hv-tier-junior .hv-toko-price {
   color: #fbbf24;
 }
 
-/* Beginner: <= Rp 300.000 (Biru) */
+/* BEGINNER: <= Rp 300.000 (Biru) */
 .hv-toko-card.hv-tier-beginner {
-  background: linear-gradient(165deg, rgba(15, 44, 89, 0.92), rgba(10, 22, 48, 0.95));
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.24);
+  background: linear-gradient(165deg, rgba(14, 54, 110, 0.95), rgba(8, 20, 46, 0.97));
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 7px 20px rgba(2, 132, 199, 0.3);
+}
+.hv-tier-beginner .hv-tier-badge {
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #f0f9ff;
+  border: 1px solid rgba(125, 211, 252, 0.55);
 }
 .hv-tier-beginner .hv-toko-price {
   color: #38bdf8;
 }
 
-/* Kuning Emas: <= Rp 500.000 (Emas) */
+/* GOLD: <= Rp 500.000 (Kuning Emas Mengkilap) */
 .hv-toko-card.hv-tier-gold {
-  background: linear-gradient(165deg, rgba(92, 68, 12, 0.92), rgba(36, 25, 6, 0.95));
-  border-color: rgba(250, 204, 21, 0.65);
-  box-shadow: 0 8px 22px rgba(234, 179, 8, 0.28);
+  background:
+    radial-gradient(circle at 85% 15%, rgba(254, 240, 138, 0.28), transparent 45%),
+    linear-gradient(155deg, rgba(133, 94, 14, 0.96), rgba(66, 42, 6, 0.96) 55%, rgba(28, 18, 3, 0.99));
+  border: 1.5px solid #facc15;
+  box-shadow:
+    0 0 18px rgba(250, 204, 21, 0.38),
+    0 10px 24px rgba(202, 138, 4, 0.35),
+    inset 0 1px 1px rgba(254, 249, 195, 0.65);
+}
+.hv-toko-card.hv-tier-gold::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 251, 235, 0.28),
+    transparent
+  );
+  animation: hvShineSweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+.hv-tier-gold .hv-tier-badge {
+  background: linear-gradient(135deg, #fef08a, #eab308 55%, #ca8a04);
+  color: #1c1203;
+  border: 1px solid #fef9c3;
+  box-shadow: 0 0 12px rgba(250, 204, 21, 0.65);
 }
 .hv-tier-gold .hv-toko-price {
-  color: #fde047;
+  color: #fef08a;
+  text-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
 }
 
-/* Supreme: > Rp 500.000 (Mewah warna-warni) */
+/* SUPREME: > Rp 500.000 (Mewah Warna-Warni Berkilau) */
 .hv-toko-card.hv-tier-supreme {
-  position: relative;
   background:
-    radial-gradient(circle at top right, rgba(244, 114, 182, 0.22), transparent 55%),
-    radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.22), transparent 55%),
-    linear-gradient(155deg, rgba(49, 16, 87, 0.95), rgba(15, 23, 42, 0.98));
+    radial-gradient(circle at 15% 12%, rgba(244, 114, 182, 0.34), transparent 48%),
+    radial-gradient(circle at 88% 20%, rgba(34, 211, 238, 0.32), transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(250, 204, 21, 0.26), transparent 55%),
+    linear-gradient(155deg, rgba(59, 16, 108, 0.96), rgba(19, 27, 68, 0.97) 55%, rgba(10, 15, 35, 0.99));
   border: 1.5px solid transparent;
   background-clip: padding-box;
   box-shadow:
-    0 10px 26px rgba(168, 85, 247, 0.32),
-    0 0 18px rgba(250, 204, 21, 0.16);
+    0 0 22px rgba(192, 132, 252, 0.45),
+    0 0 16px rgba(34, 211, 238, 0.25),
+    0 12px 28px rgba(15, 23, 42, 0.75);
 }
-.hv-tier-supreme::before {
+.hv-toko-card.hv-tier-supreme::before {
   content: "";
   position: absolute;
   inset: -1.5px;
   border-radius: 13px;
   padding: 1.5px;
-  background: linear-gradient(135deg, #fde047, #f472b6, #a855f7, #38bdf8, #34d399);
+  background: linear-gradient(
+    120deg,
+    #fde047,
+    #fb7185,
+    #c084fc,
+    #22d3ee,
+    #34d399,
+    #fde047
+  );
+  background-size: 280% 280%;
+  animation: hvSupremeBorderShift 4s linear infinite;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+  z-index: 2;
+}
+.hv-toko-card.hv-tier-supreme::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.32),
+    rgba(244, 114, 182, 0.16),
+    transparent
+  );
+  animation: hvShineSweep 2.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+.hv-tier-supreme .hv-tier-badge {
+  background: linear-gradient(120deg, #fde047, #f472b6, #22d3ee, #fde047);
+  background-size: 240% 240%;
+  animation: hvSupremeBorderShift 3.5s linear infinite;
+  color: #090d16;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 0 14px rgba(244, 114, 182, 0.6);
 }
 .hv-tier-supreme .hv-toko-price {
-  background: linear-gradient(90deg, #fde047, #f472b6, #38bdf8);
+  background: linear-gradient(90deg, #fef08a, #f472b6, #38bdf8, #fde047);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.45));
 }
