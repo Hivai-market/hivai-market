@@ -2,6 +2,9 @@ import { fetchProducts, getTokoAnnouncementSetting } from "../../shared/js/supab
 
 let tokoAnnouncementTypingTimer = null;
 
+const TIER_KEYS = ["all", "junior", "beginner", "gold", "supreme"];
+const ROLE_KEYS = ["all", "exp", "gold lane", "jungle", "mid", "roam"];
+
 function formatRupiah(num) {
   return "Rp " + Number(num || 0).toLocaleString("id-ID");
 }
@@ -17,7 +20,6 @@ function escapeHtml(str) {
 function formatMultilineText(str) {
   return escapeHtml(str ?? "").replace(/\r?\n/g, "<br>");
 }
-
 
 function renderTokoAnnouncement(announcement) {
   const ann = document.getElementById("hvTokoAnnouncement");
@@ -93,6 +95,7 @@ function renderCard(item) {
     </article>
   `;
 }
+
 let allReadyProducts = [];
 let activeTierFilter = "all";
 let activeRoleFilter = "all";
@@ -103,10 +106,56 @@ function matchRoleFilter(item, roleKey) {
   return haystack.includes(roleKey.toLowerCase());
 }
 
+function updateTokoFilterCounts() {
+  const tierCounts = {
+    all: allReadyProducts.length,
+    junior: 0,
+    beginner: 0,
+    gold: 0,
+    supreme: 0
+  };
+
+  const roleCounts = {
+    all: allReadyProducts.length,
+    exp: 0,
+    "gold lane": 0,
+    jungle: 0,
+    mid: 0,
+    roam: 0
+  };
+
+  allReadyProducts.forEach((item) => {
+    const tierKey = getTierByPrice(item.price).key;
+    if (Object.prototype.hasOwnProperty.call(tierCounts, tierKey)) {
+      tierCounts[tierKey] += 1;
+    }
+
+    ROLE_KEYS.forEach((rk) => {
+      if (rk !== "all" && matchRoleFilter(item, rk)) {
+        roleCounts[rk] += 1;
+      }
+    });
+  });
+
+  TIER_KEYS.forEach((tk) => {
+    document.querySelectorAll(`[data-tier-count="${tk}"]`).forEach((el) => {
+      el.textContent = String(tierCounts[tk] ?? 0);
+    });
+  });
+
+  ROLE_KEYS.forEach((rk) => {
+    document.querySelectorAll(`[data-role-count="${rk}"]`).forEach((el) => {
+      el.textContent = String(roleCounts[rk] ?? 0);
+    });
+  });
+}
+
 function applyTokoFilters() {
   const listEl = document.getElementById("hvTokoList");
   const statusEl = document.getElementById("hvTokoStatus");
   if (!listEl) return;
+
+  updateTokoFilterCounts();
 
   const filtered = allReadyProducts.filter((item) => {
     const tier = getTierByPrice(item.price);
@@ -168,15 +217,17 @@ export async function initTokoPage() {
     const allProducts = await fetchProducts();
     const readyProducts = (allProducts || []).filter((item) => Number(item.stock || 0) > 0);
 
+    allReadyProducts = readyProducts;
+
     if (!readyProducts.length) {
+      updateTokoFilterCounts();
       listEl.innerHTML = `<p class="hv-toko-empty">Belum ada produk ready saat ini.</p>`;
       if (statusEl) statusEl.textContent = "0 produk ready";
       return;
     }
-        allReadyProducts = readyProducts;
+
     bindTokoFilterEvents();
     applyTokoFilters();
-  
   } catch (err) {
     listEl.innerHTML = `<p class="hv-toko-empty">Gagal memuat katalog produk.</p>`;
     if (statusEl) statusEl.textContent = err.message || "Terjadi kesalahan saat memuat data.";
