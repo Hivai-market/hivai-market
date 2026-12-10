@@ -72,7 +72,6 @@ async function loadTokoAnnouncement() {
 }
 
 function getTierByPrice(price) {
-function getTierByPrice(price) {
   const num = Number(price || 0);
   if (num <= 100000) return { key: "junior", label: "JUNIOR" };
   if (num <= 300000) return { key: "beginner", label: "BEGINNER" };
