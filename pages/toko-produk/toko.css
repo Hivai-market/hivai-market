@@ -415,7 +415,6 @@
   color: #94a3b8;
 }
 
-.hv-tier-card-btn {
 .hv-tier-filter-btn,
 .hv-tier-card-btn {
   display: flex;
@@ -423,7 +422,7 @@
   align-items: center;
   justify-content: space-between;
   flex: 0 0 auto;
-  min-width: 142px; /* lebih ringkas dari 190px supaya muat lebih banyak di layar */
+  min-width: 142px;
   width: auto;
   gap: 7px;
   padding: 6px 9px;
@@ -457,7 +456,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  flex: 0 1 auto; /* jangan dipaksa melar memenuhi ruang kosong */
+  flex: 0 1 auto;
   min-width: 0;
   width: auto;
   padding: 0;
@@ -495,43 +494,44 @@
   flex-shrink: 0;
 }
 
-/* Semua / Default */
-.hv-tier-filter-btn.is-active {
-  border-color: #38bdf8;
-  background: linear-gradient(135deg, rgba(14, 54, 110, 0.95), rgba(15, 23, 42, 0.96));
-  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
+/* Warna khusus tiap tombol filter tier */
+.hv-tier-filter-btn[data-tier="all"],
+.hv-tier-card-btn[data-tier="all"] {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: linear-gradient(135deg, rgba(14, 54, 110, 0.65), rgba(15, 23, 42, 0.94));
 }
 
-/* Junior: nuansa cokelat/tembaga hangat */
-[data-tier="junior"],
+.hv-tier-filter-btn[data-tier="junior"],
+.hv-tier-card-btn[data-tier="junior"],
 .hv-tier-junior {
-  border-color: rgba(217, 119, 6, 0.45);
-  background: linear-gradient(90deg, rgba(120, 53, 15, 0.55), rgba(15, 23, 42, 0.92));
+  border-color: rgba(217, 119, 6, 0.55);
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.72), rgba(15, 23, 42, 0.94));
 }
 
-/* Beginner: nuansa biru-perak dingin */
-[data-tier="beginner"],
+.hv-tier-filter-btn[data-tier="beginner"],
+.hv-tier-card-btn[data-tier="beginner"],
 .hv-tier-beginner {
-  border-color: rgba(125, 211, 252, 0.4);
-  background: linear-gradient(90deg, rgba(30, 58, 95, 0.65), rgba(15, 23, 42, 0.92));
+  border-color: rgba(56, 189, 248, 0.5);
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.68), rgba(15, 23, 42, 0.94));
 }
 
-/* Gold: nuansa emas hangat */
-[data-tier="gold"],
+.hv-tier-filter-btn[data-tier="gold"],
+.hv-tier-card-btn[data-tier="gold"],
 .hv-tier-gold {
-  border-color: rgba(245, 158, 11, 0.55);
-  background: linear-gradient(90deg, rgba(146, 64, 14, 0.6), rgba(15, 23, 42, 0.92));
+  border-color: rgba(250, 204, 21, 0.65);
+  background: linear-gradient(135deg, rgba(161, 98, 7, 0.75), rgba(15, 23, 42, 0.94));
 }
 
-/* Supreme: nuansa ungu-magenta premium */
-[data-tier="supreme"],
+.hv-tier-filter-btn[data-tier="supreme"],
+.hv-tier-card-btn[data-tier="supreme"],
 .hv-tier-supreme {
-  border-color: rgba(192, 132, 252, 0.55);
-  background: linear-gradient(90deg, rgba(88, 28, 135, 0.65), rgba(15, 23, 42, 0.92));
+  border-color: rgba(192, 132, 252, 0.65);
+  background: linear-gradient(135deg, rgba(107, 33, 168, 0.75), rgba(15, 23, 42, 0.94));
 }
 
-/* Efek saat kartu tier sedang aktif dipilih */
-[data-tier].is-active,
+/* Status aktif saat tombol filter tier dipilih */
+.hv-tier-filter-btn.is-active,
 .hv-tier-card-btn.is-active {
-  box-shadow: 0 0 0 1.5px rgba(248, 250, 252, 0.5), 0 8px 18px rgba(2, 6, 23, 0.45);
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 8px 18px rgba(2, 132, 199, 0.25);
 }
