@@ -92,3 +92,64 @@
 .hv-toko-empty {
   opacity: 0.8;
 }
+/* Junior: <= Rp 100.000 (Coklat) */
+.hv-toko-card.hv-tier-junior {
+  background: linear-gradient(165deg, rgba(69, 39, 23, 0.92), rgba(28, 16, 11, 0.95));
+  border-color: rgba(217, 119, 6, 0.45);
+  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.25);
+}
+.hv-tier-junior .hv-toko-price {
+  color: #fbbf24;
+}
+
+/* Beginner: <= Rp 300.000 (Biru) */
+.hv-toko-card.hv-tier-beginner {
+  background: linear-gradient(165deg, rgba(15, 44, 89, 0.92), rgba(10, 22, 48, 0.95));
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.24);
+}
+.hv-tier-beginner .hv-toko-price {
+  color: #38bdf8;
+}
+
+/* Kuning Emas: <= Rp 500.000 (Emas) */
+.hv-toko-card.hv-tier-gold {
+  background: linear-gradient(165deg, rgba(92, 68, 12, 0.92), rgba(36, 25, 6, 0.95));
+  border-color: rgba(250, 204, 21, 0.65);
+  box-shadow: 0 8px 22px rgba(234, 179, 8, 0.28);
+}
+.hv-tier-gold .hv-toko-price {
+  color: #fde047;
+}
+
+/* Supreme: > Rp 500.000 (Mewah warna-warni) */
+.hv-toko-card.hv-tier-supreme {
+  position: relative;
+  background:
+    radial-gradient(circle at top right, rgba(244, 114, 182, 0.22), transparent 55%),
+    radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.22), transparent 55%),
+    linear-gradient(155deg, rgba(49, 16, 87, 0.95), rgba(15, 23, 42, 0.98));
+  border: 1.5px solid transparent;
+  background-clip: padding-box;
+  box-shadow:
+    0 10px 26px rgba(168, 85, 247, 0.32),
+    0 0 18px rgba(250, 204, 21, 0.16);
+}
+.hv-tier-supreme::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 13px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, #fde047, #f472b6, #a855f7, #38bdf8, #34d399);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.hv-tier-supreme .hv-toko-price {
+  background: linear-gradient(90deg, #fde047, #f472b6, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
