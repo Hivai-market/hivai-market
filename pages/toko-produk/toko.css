@@ -195,7 +195,7 @@
   );
   animation: hvShineSweep 3.4s ease-in-out infinite;
   pointer-events: none;
-  z-index: 3;
+  z-index: 3
 }
 .hv-tier-gold .hv-tier-badge {
   background: linear-gradient(135deg, #fef08a, #eab308 55%, #ca8a04);
@@ -295,10 +295,10 @@
   appearance: none;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  padding: 8px 10px;
-  border-radius: 12px;
+  padding: 6px 8px;
+  border-radius: 10px;
   border: 1px solid rgba(148, 163, 184, 0.25);
   background: rgba(15, 23, 42, 0.88);
   color: #e2e8f0;
@@ -332,13 +332,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   background: rgba(56, 189, 248, 0.16);
   border: 1px solid rgba(125, 211, 252, 0.35);
   color: #7dd3fc;
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 800;
   flex-shrink: 0;
 }
@@ -364,11 +364,11 @@
 }
 
 .hv-filter-count {
-  padding: 2px 6px;
+  padding: 1px 5px;
   border-radius: 999px;
   background: rgba(30, 41, 59, 0.95);
   color: #38bdf8;
-  font-size: 0.68rem;
+  font-size: 0.62rem;
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -410,11 +410,12 @@
   align-items: stretch;
   padding: 0;
   overflow: hidden;
+  border-radius: 10px;
 }
 
 .hv-tier-card-btn .hv-tier-icon-img {
   width: 100%;
-  height: 74px;
+  height: 36px; /* lebih ringkas supaya kartu filter tidak kebesaran */
   object-fit: cover;
   object-position: center;
   display: block;
@@ -428,16 +429,16 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 6px 8px;
-  gap: 6px;
-  background: rgba(15, 23, 42, 0.92);
+  padding: 4px 7px; /* ruang khusus label harga & angka stok */
+  gap: 4px;
+  background: rgba(15, 23, 42, 0.94);
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
 }
 
 .hv-tier-price-label {
   white-space: nowrap;
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  color: #cbd5e1;
+  color: #e2e8f0;
   line-height: 1.1;
-  }
-  
+}
