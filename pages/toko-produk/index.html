@@ -35,6 +35,81 @@
         <button type="button" class="hv-filter-btn" data-role="roam">Roam</button>
       </div>
     </div>
+    <div id="hvTokoFilters" class="hv-toko-filters">
+  <div id="hvTierFilterBar" class="hv-filter-tier-grid" aria-label="Filter tier harga">
+    <button type="button" class="hv-tier-filter-btn is-active" data-tier="all">
+      <span class="hv-filter-icon-fallback">ALL</span>
+      <span class="hv-filter-text">
+        <strong>Semua</strong>
+        <small>Semua harga</small>
+      </span>
+      <span class="hv-filter-count" data-tier-count="all">0</span>
+    </button>
+
+    <button type="button" class="hv-tier-filter-btn" data-tier="junior">
+      <span class="hv-tier-sprite hv-sprite-junior" aria-hidden="true"></span>
+      <span class="hv-filter-text">
+        <strong>Junior</strong>
+        <small>&le; 100rb</small>
+      </span>
+      <span class="hv-filter-count" data-tier-count="junior">0</span>
+    </button>
+
+    <button type="button" class="hv-tier-filter-btn" data-tier="beginner">
+      <span class="hv-tier-sprite hv-sprite-beginner" aria-hidden="true"></span>
+      <span class="hv-filter-text">
+        <strong>Beginner</strong>
+        <small>&le; 300rb</small>
+      </span>
+      <span class="hv-filter-count" data-tier-count="beginner">0</span>
+    </button>
+
+    <button type="button" class="hv-tier-filter-btn" data-tier="gold">
+      <span class="hv-tier-sprite hv-sprite-gold" aria-hidden="true"></span>
+      <span class="hv-filter-text">
+        <strong>Gold</strong>
+        <small>&le; 500rb</small>
+      </span>
+      <span class="hv-filter-count" data-tier-count="gold">0</span>
+    </button>
+
+    <button type="button" class="hv-tier-filter-btn" data-tier="supreme">
+      <span class="hv-tier-sprite hv-sprite-supreme" aria-hidden="true"></span>
+      <span class="hv-filter-text">
+        <strong>Supreme</strong>
+        <small>&gt; 500rb</small>
+      </span>
+      <span class="hv-filter-count" data-tier-count="supreme">0</span>
+    </button>
+  </div>
+
+  <div id="hvRoleFilterBar" class="hv-filter-role-row" aria-label="Filter role akun">
+    <button type="button" class="hv-role-filter-btn is-active" data-role="all">
+      <span>Semua Role</span>
+      <span class="hv-role-count" data-role-count="all">0</span>
+    </button>
+    <button type="button" class="hv-role-filter-btn" data-role="exp">
+      <span>EXP</span>
+      <span class="hv-role-count" data-role-count="exp">0</span>
+    </button>
+    <button type="button" class="hv-role-filter-btn" data-role="gold lane">
+      <span>Gold Lane</span>
+      <span class="hv-role-count" data-role-count="gold lane">0</span>
+    </button>
+    <button type="button" class="hv-role-filter-btn" data-role="jungle">
+      <span>Jungler</span>
+      <span class="hv-role-count" data-role-count="jungle">0</span>
+    </button>
+    <button type="button" class="hv-role-filter-btn" data-role="mid">
+      <span>Mid</span>
+      <span class="hv-role-count" data-role-count="mid">0</span>
+    </button>
+    <button type="button" class="hv-role-filter-btn" data-role="roam">
+      <span>Roam</span>
+      <span class="hv-role-count" data-role-count="roam">0</span>
+    </button>
+  </div>
+                          
 
     <section id="hvTokoList" class="hv-toko-grid"></section>
   </main>
