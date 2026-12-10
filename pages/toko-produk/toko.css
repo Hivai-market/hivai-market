@@ -143,33 +143,41 @@
 }
 
 /* JUNIOR: <= Rp 100.000 (Coklat) */
-.hv-toko-card.hv-tier-junior {
-  background: linear-gradient(165deg, rgba(78, 44, 24, 0.94), rgba(28, 15, 10, 0.97));
-  border-color: rgba(217, 119, 6, 0.55);
-  box-shadow: 0 6px 18px rgba(120, 53, 15, 0.28);
-}
-.hv-tier-junior .hv-tier-badge {
-  background: linear-gradient(135deg, #92400e, #b45309);
-  color: #fef3c7;
-  border: 1px solid rgba(251, 191, 36, 0.45);
-}
-.hv-tier-junior .hv-toko-price {
-  color: #fbbf24;
+.hv-toko-card.hv-tier-junior::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(254, 243, 199, 0.12),
+    transparent
+  );
+  animation: hvShineSweep 5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
 }
 
 /* BEGINNER: <= Rp 300.000 (Biru) */
-.hv-toko-card.hv-tier-beginner {
-  background: linear-gradient(165deg, rgba(14, 54, 110, 0.95), rgba(8, 20, 46, 0.97));
-  border-color: rgba(56, 189, 248, 0.6);
-  box-shadow: 0 7px 20px rgba(2, 132, 199, 0.3);
-}
-.hv-tier-beginner .hv-tier-badge {
-  background: linear-gradient(135deg, #0284c7, #2563eb);
-  color: #f0f9ff;
-  border: 1px solid rgba(125, 211, 252, 0.55);
-}
-.hv-tier-beginner .hv-toko-price {
-  color: #38bdf8;
+.hv-toko-card.hv-tier-beginner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(186, 230, 253, 0.13),
+    transparent
+  );
+  animation: hvShineSweep 4.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
 }
 
 /* GOLD: <= Rp 500.000 (Kuning Emas Mengkilap) */
