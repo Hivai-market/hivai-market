@@ -71,9 +71,18 @@ async function loadTokoAnnouncement() {
   }
 }
 
+function getTierByPrice(price) {
+  const num = Number(price || 0);
+  if (num <= 100000) return "junior";
+  if (num <= 300000) return "beginner";
+  if (num <= 500000) return "gold";
+  return "supreme";
+}
+
 function renderCard(item) {
+  const tier = getTierByPrice(item.price);
   return `
-    <article class="hv-toko-card">
+    <article class="hv-toko-card hv-tier-${tier}">
       ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name || "Produk")}" class="hv-toko-img" />` : ""}
       <div class="hv-toko-body">
         <span class="hv-toko-cat">${escapeHtml(item.category || "umum")}</span>
@@ -83,6 +92,7 @@ function renderCard(item) {
     </article>
   `;
 }
+
 
 
 export async function initTokoPage() {
