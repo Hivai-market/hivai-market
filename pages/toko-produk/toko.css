@@ -468,6 +468,12 @@
   color: #cbd5e1;
   line-height: 1.2;
 }
+.hv-tier-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #f8fafc;
+}
 
 /* Semua / Default */
 .hv-tier-filter-btn.is-active {
