@@ -84,7 +84,7 @@ function getTierByPrice(price) {
 function renderCard(item) {
   const tier = getTierByPrice(item.price);
   return `
-    <article class="hv-toko-card hv-tier-${tier.key}">
+    <article class="hv-toko-card hv-tier-${tier.key}" data-product-id="${escapeHtml(item.id)}">
       <span class="hv-tier-badge">${tier.label}</span>
       ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name || "Produk")}" class="hv-toko-img" />` : ""}
       <div class="hv-toko-body">
@@ -227,9 +227,193 @@ export async function initTokoPage() {
     }
 
     bindTokoFilterEvents();
+    bindTokoCardClick();
     applyTokoFilters();
   } catch (err) {
     listEl.innerHTML = `<p class="hv-toko-empty">Gagal memuat katalog produk.</p>`;
     if (statusEl) statusEl.textContent = err.message || "Terjadi kesalahan saat memuat data.";
   }
+}
+let activeCheckoutProduct = null;
+let qrisPaidConfirmed = false;
+
+function ensureTokoModalElements() {
+  let backdrop = document.getElementById("hvTokoModalBackdrop");
+  if (backdrop) return backdrop;
+
+  backdrop = document.createElement("div");
+  backdrop.id = "hvTokoModalBackdrop";
+  backdrop.className = "hv-modal-backdrop hidden";
+  backdrop.innerHTML = `
+    <div class="hv-modal-card" role="dialog" aria-modal="true">
+      <button type="button" id="hvTokoModalClose" class="hv-modal-close" aria-label="Tutup">&times;</button>
+      <div id="hvTokoModalBody"></div>
+    </div>
+  `;
+  document.body.appendChild(backdrop);
+
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop || e.target.id === "hvTokoModalClose") {
+      closeTokoModal();
+    }
+  });
+
+  return backdrop;
+}
+
+function closeTokoModal() {
+  const backdrop = document.getElementById("hvTokoModalBackdrop");
+  if (!backdrop) return;
+  backdrop.classList.add("hidden");
+  activeCheckoutProduct = null;
+  qrisPaidConfirmed = false;
+}
+
+function openProductDetailModal(productId) {
+  const item = allReadyProducts.find((p) => String(p.id) === String(productId));
+  if (!item) return;
+
+  activeCheckoutProduct = item;
+  qrisPaidConfirmed = false;
+
+  const backdrop = ensureTokoModalElements();
+  const body = document.getElementById("hvTokoModalBody");
+  const tier = getTierByPrice(item.price);
+
+  body.innerHTML = `
+    ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name || "Produk")}" class="hv-modal-img" />` : ""}
+    <div class="hv-modal-meta">
+      <span class="hv-toko-cat">${escapeHtml(item.category || "umum")}</span>
+      <span class="hv-modal-tier-tag">${tier.label}</span>
+    </div>
+    <h2 class="hv-modal-title">${escapeHtml(item.name || "-")}</h2>
+    <p class="hv-modal-price">${formatRupiah(item.price)}</p>
+    <p class="hv-modal-stock">Stok tersedia: <strong>${escapeHtml(item.stock ?? 1)}</strong></p>
+    <div class="hv-modal-desc">${formatMultilineText(item.description || "Tidak ada deskripsi tambahan.")}</div>
+    <div class="hv-modal-actions">
+      <button type="button" id="hvBtnOpenCo" class="hv-btn-co-primary">CO</button>
+    </div>
+  `;
+
+  backdrop.classList.remove("hidden");
+  document.getElementById("hvBtnOpenCo")?.addEventListener("click", () => {
+    renderCheckoutMethodStep(item);
+  });
+}
+
+function renderCheckoutMethodStep(item) {
+  const body = document.getElementById("hvTokoModalBody");
+  if (!body) return;
+
+  qrisPaidConfirmed = false;
+
+  body.innerHTML = `
+    <button type="button" id="hvBtnBackDetail" class="hv-btn-link">&larr; Kembali ke detail produk</button>
+    <h2 class="hv-modal-title">Pilih Metode Pembelian</h2>
+    <p class="hv-modal-sub">${escapeHtml(item.name || "-")} — <strong>${formatRupiah(item.price)}</strong></p>
+
+    <div class="hv-method-list">
+      <button type="button" id="hvMethodQrisDana" class="hv-method-btn is-selected">
+        <strong>Checkout Langsung (QRIS DANA)</strong>
+        <small>Bayar via QRIS DANA, lalu isi Gmail tujuan pemindahan akun</small>
+      </button>
+      <button type="button" class="hv-method-btn is-disabled" disabled>
+        <strong>Cicil</strong>
+        <small>Tahap berikutnya</small>
+      </button>
+      <button type="button" class="hv-method-btn is-disabled" disabled>
+        <strong>Rental</strong>
+        <small>Tahap berikutnya</small>
+      </button>
+      <button type="button" class="hv-method-btn is-disabled" disabled>
+        <strong>Rekber</strong>
+        <small>Tahap berikutnya</small>
+      </button>
+    </div>
+
+    <div id="hvQrisDanaPanel" class="hv-qris-panel">
+      <p class="hv-qris-note">Scan QRIS DANA di bawah ini dengan nominal <strong>${formatRupiah(item.price)}</strong>:</p>
+      <img
+        src="../../shared/assets/images/qris-dana.png"
+        alt="QRIS DANA Hivai Market"
+        class="hv-qris-img"
+      />
+      <button type="button" id="hvBtnConfirmQris" class="hv-btn-co-primary">
+        Saya Sudah Bayar via QRIS DANA
+      </button>
+      <div id="hvGmailChatBox" class="hv-gmail-box hidden">
+        <div class="hv-chat-bubble">
+          Pembayaran dikonfirmasi. Silakan masukkan <strong>alamat Gmail</strong> tujuan pemindahan akun:
+        </div>
+        <label for="hvBuyerGmailInput" class="hv-gmail-label">Alamat Gmail Tujuan</label>
+        <input
+          type="email"
+          id="hvBuyerGmailInput"
+          class="hv-gmail-input"
+          placeholder="contoh: pembeli@gmail.com"
+          required
+        />
+        <button type="button" id="hvBtnSubmitGmailOrder" class="hv-btn-co-primary">
+          Kirim Gmail &amp; Simpan Rekap
+        </button>
+        <div id="hvGmailOrderResult" class="hv-order-result hidden"></div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("hvBtnBackDetail")?.addEventListener("click", () => {
+    openProductDetailModal(item.id);
+  });
+
+  document.getElementById("hvBtnConfirmQris")?.addEventListener("click", () => {
+    qrisPaidConfirmed = true;
+    const gmailBox = document.getElementById("hvGmailChatBox");
+    const confirmBtn = document.getElementById("hvBtnConfirmQris");
+    if (confirmBtn) confirmBtn.textContent = "Pembayaran Dikonfirmasi ✓";
+    if (gmailBox) {
+      gmailBox.classList.remove("hidden");
+      document.getElementById("hvBuyerGmailInput")?.focus();
+    }
+  });
+
+  document.getElementById("hvBtnSubmitGmailOrder")?.addEventListener("click", () => {
+    if (!qrisPaidConfirmed) return;
+    const inputEl = document.getElementById("hvBuyerGmailInput");
+    const resultEl = document.getElementById("hvGmailOrderResult");
+    const gmailVal = (inputEl?.value || "").trim();
+
+    if (!gmailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmailVal)) {
+      if (resultEl) {
+        resultEl.classList.remove("hidden");
+        resultEl.textContent = "Masukkan alamat Gmail yang valid terlebih dahulu.";
+      }
+      return;
+    }
+
+    const summaryText = [
+      `Produk: ${item.name || "-"}`,
+      `Harga: ${formatRupiah(item.price)}`,
+      `Metode: Checkout Langsung (QRIS DANA)`,
+      `Gmail Tujuan: ${gmailVal}`
+    ].join(" | ");
+
+    if (resultEl) {
+      resultEl.classList.remove("hidden");
+      resultEl.innerHTML = `
+        <strong>Data siap diproses!</strong><br />
+        <span>${escapeHtml(summaryText)}</span>
+      `;
+    }
+  });
+}
+
+function bindTokoCardClick() {
+  const listEl = document.getElementById("hvTokoList");
+  if (!listEl) return;
+
+  listEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".hv-toko-card[data-product-id]");
+    if (!card) return;
+    openProductDetailModal(card.dataset.productId);
+  });
 }
