@@ -535,11 +535,3 @@
   border-color: #38bdf8;
   box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 8px 18px rgba(2, 132, 199, 0.25);
 }
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Toko - HIVAI MARKET</title>
-  <link rel="stylesheet" href="../../shared/css/global.css" />
-  <link rel="stylesheet" href="./toko.css" />
-  <link rel="stylesheet" href="./checkout.css" />
-</head>
