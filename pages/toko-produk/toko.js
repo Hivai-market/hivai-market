@@ -333,8 +333,8 @@ function renderCheckoutMethodStep(item) {
 
     <div id="hvQrisDanaPanel" class="hv-qris-panel">
       <p class="hv-qris-note">Scan QRIS DANA di bawah ini dengan nominal <strong>${formatRupiah(item.price)}</strong>:</p>
-      <img
-        src="../../shared/assets/qris-dana.jpg"
+         <img
+        src="./assets/qris-dana.jpg"
         alt="QRIS DANA Hivai Market"
         class="hv-qris-img"
       />
