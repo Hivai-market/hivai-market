@@ -291,7 +291,7 @@ function openProductDetailModal(productId) {
     <p class="hv-modal-stock">Stok tersedia: <strong>${escapeHtml(item.stock ?? 1)}</strong></p>
     <div class="hv-modal-desc">${formatMultilineText(item.description || "Tidak ada deskripsi tambahan.")}</div>
     <div class="hv-modal-actions">
-      <button type="button" id="hvBtnOpenCo" class="hv-btn-co-primary">CO</button>
+      <button type="button" id="hvBtnOpenCo" class="hv-btn-co-primary">Checkout</button>
     </div>
   `;
 
