@@ -1,5 +1,4 @@
 import {
-import {
   fetchProducts,
   getTokoAnnouncementSetting,
   submitQrisDanaOrder
