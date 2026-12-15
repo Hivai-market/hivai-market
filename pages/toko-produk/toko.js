@@ -1,9 +1,9 @@
 import {
+import {
   fetchProducts,
   getTokoAnnouncementSetting,
   submitQrisDanaOrder
 } from "../../shared/js/supabase-service.js";
-import { fetchProducts, getTokoAnnouncementSetting } from "../../shared/js/supabase-service.js";
 
 let tokoAnnouncementTypingTimer = null;
 
