@@ -264,3 +264,33 @@ export async function submitQrisDanaOrder({
   };
     }
       
+export async function fetchOrders() {
+  const res = await fetch(
+    baseUrl(
+      "orders",
+      "select=id,order_code,product_id,product_name,price,payment_method,buyer_gmail,buyer_phone,payment_proof_url,status,created_at&order=id.desc"
+    ),
+    { headers: headers() }
+  );
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal memuat pesanan (${res.status}): ${errText}`);
+  }
+  return await res.json();
+}
+
+export async function updateOrderStatus(id, status) {
+  if (!id) {
+    throw new Error("ID pesanan tidak ditemukan.");
+  }
+  const res = await fetch(baseUrl("orders", `id=eq.${encodeURIComponent(id)}`), {
+    method: "PATCH",
+    headers: headers(),
+    body: JSON.stringify({ status }),
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gagal memperbarui status pesanan (${res.status}): ${errText}`);
+  }
+  return await res.json();
+      }
