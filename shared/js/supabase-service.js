@@ -195,3 +195,72 @@ export async function deleteReview(id) {
     throw new Error(`Gagal menghapus ulasan (${res.status}): ${errText}`);
   }
 }
+export async function submitQrisDanaOrder({
+  orderCode,
+  productId,
+  productName,
+  price,
+  buyerGmail,
+  buyerPhone,
+  proofFile
+}) {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    throw new Error("Konfigurasi SUPABASE_URL atau SUPABASE_ANON_KEY belum terbaca.");
+  }
+
+  const fileExt = (proofFile.name.split(".").pop() || "jpg").toLowerCase();
+  const filePath = `${orderCode}.${fileExt}`;
+
+  // 1. Upload bukti transfer ke Supabase Storage REST API (bucket: payment-proofs)
+  const uploadUrl = `${SUPABASE_URL.replace(/\/+$/, "")}/storage/v1/object/payment-proofs/${encodeURIComponent(filePath)}`;
+  const uploadRes = await fetch(uploadUrl, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+      "Content-Type": proofFile.type || "application/octet-stream",
+      "x-upsert": "false"
+    },
+    body: proofFile
+  });
+
+  if (!uploadRes.ok) {
+    const errText = await uploadRes.text();
+    throw new Error(`Upload bukti gagal (${uploadRes.status}): ${errText}`);
+  }
+
+  const paymentProofUrl = `${SUPABASE_URL.replace(/\/+$/, "")}/storage/v1/object/public/payment-proofs/${encodeURIComponent(filePath)}`;
+
+  // 2. Insert data pesanan ke tabel orders via REST API
+  const insertUrl = `${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/orders`;
+  const insertRes = await fetch(insertUrl, {
+    method: "POST",
+    headers: headers("return=representation"),
+    body: JSON.stringify([
+      {
+        order_code: orderCode,
+        product_id: String(productId),
+        product_name: productName,
+        price: Number(price) || 0,
+        payment_method: "qris_dana",
+        buyer_gmail: buyerGmail,
+        buyer_phone: buyerPhone,
+        payment_proof_url: paymentProofUrl,
+        status: "menunggu_konfirmasi_admin"
+      }
+    ])
+  });
+
+  if (!insertRes.ok) {
+    const errText = await insertRes.text();
+    throw new Error(`Simpan order gagal (${insertRes.status}): ${errText}`);
+  }
+
+  const createdRows = await insertRes.json();
+  return {
+    orderCode,
+    paymentProofUrl,
+    order: createdRows?.[0] || null
+  };
+    }
+      
