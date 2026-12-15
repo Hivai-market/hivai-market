@@ -49,6 +49,9 @@
         <button type="button" class="hv-tab-btn" data-tab="announcement">
           Pengumuman
         </button>
+        <button type="button" class="hv-tab-btn" data-tab="orders">
+          Pesanan (<span id="hvOrderCount">0</span>)
+        </button>
       </nav>
 
       <!-- TAB 1: PRODUK READY -->
@@ -171,7 +174,7 @@
         </div>
       </div>
 
-            <!-- TAB 4: PENGUMUMAN -->
+      <!-- TAB 4: PENGUMUMAN -->
       <div id="tab-announcement" class="hv-tab-content">
         <div class="hv-admin-card">
           <h2>Pengumuman Beranda</h2>
@@ -227,10 +230,21 @@
           </form>
         </div>
       </div>
+
+      <!-- TAB 5: PESANAN QRIS DANA -->
+      <div id="tab-orders" class="hv-tab-content">
+        <div class="hv-admin-card">
+          <h2>Pesanan QRIS DANA</h2>
+          <p class="hv-admin-muted">Daftar pesanan dari tabel <code>orders</code> beserta bukti transfer untuk diverifikasi admin.</p>
+          <p id="hvOrderStatusMsg" class="hv-admin-muted"></p>
+          <div id="hvOrderList" class="hv-admin-list">
+            <p class="hv-admin-muted">Memuat daftar pesanan...</p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  
   <script type="module" src="./shared/js/admin.js"></script>
 </body>
 </html>
