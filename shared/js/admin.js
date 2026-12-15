@@ -16,7 +16,6 @@ function formatMultilineText(str) {
   return escapeHtml(str ?? "").replace(/\r?\n/g, "<br>");
 }
 
-
 function renderStars(rating) {
   const val = Math.max(1, Math.min(5, Number(rating || 5)));
   return "★".repeat(val) + "☆".repeat(5 - val);
@@ -130,6 +129,7 @@ async function initAnnouncement() {
     });
   }
 }
+
 async function initTokoAnnouncement() {
   const form = document.getElementById("hvTokoAnnouncementForm");
   const textEl = document.getElementById("hvTokoAnnouncementText");
@@ -239,7 +239,7 @@ async function initProducts() {
           <div class="hv-admin-muted">
             ${formatRupiah(item.price)} • Stok: ${Number(item.stock || 0)} • ${escapeHtml(item.category || "umum")}
           </div>
-                    ${item.description ? `<div class="hv-admin-muted" style="white-space: pre-line; line-height: 1.45;">${formatMultilineText(item.description)}</div>` : ""}
+          ${item.description ? `<div class="hv-admin-muted" style="white-space: pre-line; line-height: 1.45;">${formatMultilineText(item.description)}</div>` : ""}
         </div>
         <div class="hv-admin-row">
           ${quickActionBtn}
@@ -454,22 +454,125 @@ async function initReviews() {
   await loadReviews();
 }
 
-function bootAdmin() {
+async function initOrders() {
+  const listEl = document.getElementById("hvOrderList");
+  const countEl = document.getElementById("hvOrderCount");
+  const msgEl = document.getElementById("hvOrderStatusMsg");
 
-  initAuth();
+  if (!listEl) return;
 
-  initTabs();
+  let service = null;
 
-  initAnnouncement();
+  function renderOrderStatusBadge(status) {
+    const raw = String(status || "menunggu_konfirmasi_admin");
+    if (raw === "dikonfirmasi") {
+      return '<span class="hv-status-pill hv-pill-ready">DIKONFIRMASI</span>';
+    }
+    if (raw === "ditolak") {
+      return '<span class="hv-status-pill hv-pill-sold">DITOLAK</span>';
+    }
+    return '<span class="hv-status-pill">MENUNGGU KONFIRMASI</span>';
+  }
 
-  initTokoAnnouncement();
+  async function loadOrders() {
+    try {
+      service = service || (await getService());
+      if (msgEl) msgEl.textContent = "Memuat daftar pesanan dari Supabase...";
+      const orders = await service.fetchOrders();
+      if (countEl) countEl.textContent = String(orders.length);
 
-  initProducts();
+      if (!orders.length) {
+        listEl.innerHTML = '<p class="hv-admin-muted">Belum ada pesanan masuk.</p>';
+        if (msgEl) msgEl.textContent = "";
+        return;
+      }
 
-  initReviews();
+      listEl.innerHTML = orders
+        .map((o) => {
+          const waPhone = String(o.buyer_phone || "").replace(/\D/g, "");
+          const waText = encodeURIComponent(
+            `Halo, pesanan ${o.order_code || ""} (${o.product_name || ""}) telah kami terima.`
+          );
+          const isPending = (o.status || "menunggu_konfirmasi_admin") === "menunggu_konfirmasi_admin";
 
+          return `
+            <div class="hv-admin-item">
+              <div>
+                <strong>${escapeHtml(o.order_code || "-")} — ${escapeHtml(o.product_name || "-")}</strong>
+                ${renderOrderStatusBadge(o.status)}
+                <div class="hv-admin-muted">
+                  Nominal: <strong>${formatRupiah(o.price)}</strong> • Metode: ${escapeHtml(o.payment_method || "qris_dana")}
+                </div>
+                <div class="hv-admin-muted">
+                  Gmail Tujuan: <strong>${escapeHtml(o.buyer_gmail || "-")}</strong>
+                </div>
+                <div class="hv-admin-muted">
+                  No. WA: <strong>${escapeHtml(o.buyer_phone || "-")}</strong>
+                  ${waPhone ? `• <a href="https://wa.me/${waPhone}?text=${waText}" target="_blank" rel="noopener noreferrer">Chat WA Pembeli</a>` : ""}
+                </div>
+                ${
+                  o.payment_proof_url
+                    ? `<div class="hv-admin-muted"><a href="${escapeHtml(o.payment_proof_url)}" target="_blank" rel="noopener noreferrer">Lihat Bukti Transfer &rarr;</a></div>`
+                    : ""
+                }
+              </div>
+              <div class="hv-admin-row">
+                ${
+                  isPending
+                    ? `<button type="button" class="hv-admin-btn hv-btn-primary" data-order-confirm="${o.id}">Konfirmasi</button>
+                       <button type="button" class="hv-admin-btn hv-btn-danger" data-order-reject="${o.id}">Tolak</button>`
+                    : `<button type="button" class="hv-admin-btn hv-btn-secondary" data-order-reset="${o.id}">Set Menunggu</button>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      if (msgEl) msgEl.textContent = `Total pesanan: ${orders.length}`;
+    } catch (err) {
+      listEl.innerHTML = '<p class="hv-admin-muted">Gagal memuat daftar pesanan.</p>';
+      if (msgEl) msgEl.textContent = err.message;
+    }
+  }
+
+  listEl.addEventListener("click", async (e) => {
+    const confirmId = e.target.dataset.orderConfirm;
+    const rejectId = e.target.dataset.orderReject;
+    const resetId = e.target.dataset.orderReset;
+
+    const targetId = confirmId || rejectId || resetId;
+    if (!targetId) return;
+
+    const nextStatus = confirmId
+      ? "dikonfirmasi"
+      : rejectId
+      ? "ditolak"
+      : "menunggu_konfirmasi_admin";
+
+    try {
+      service = service || (await getService());
+      if (msgEl) msgEl.textContent = "Memperbarui status pesanan...";
+      await service.updateOrderStatus(targetId, nextStatus);
+      await loadOrders();
+      if (msgEl) msgEl.textContent = `Status pesanan diperbarui menjadi: ${nextStatus}.`;
+    } catch (err) {
+      if (msgEl) msgEl.textContent = err.message;
+    }
+  });
+
+  await loadOrders();
 }
 
+function bootAdmin() {
+  initAuth();
+  initTabs();
+  initAnnouncement();
+  initTokoAnnouncement();
+  initProducts();
+  initReviews();
+  initOrders();
+}
 
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", bootAdmin);
