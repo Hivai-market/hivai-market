@@ -1,3 +1,8 @@
+import {
+  fetchProducts,
+  getTokoAnnouncementSetting,
+  submitQrisDanaOrder
+} from "../../shared/js/supabase-service.js";
 import { fetchProducts, getTokoAnnouncementSetting } from "../../shared/js/supabase-service.js";
 
 let tokoAnnouncementTypingTimer = null;
@@ -448,52 +453,30 @@ function renderCheckoutMethodStep(item) {
       submitBtn.textContent = "Mengunggah & Menyimpan...";
     }
 
-    try {
-      const { error: uploadError } = await supabase.storage
-        .from("payment-proofs")
-        .upload(filePath, proofFile, {
-          cacheControl: "3600",
-          upsert: false
-        });
-
-      if (uploadError) throw uploadError;
-
-      const { data: urlData } = supabase.storage
-        .from("payment-proofs")
-        .getPublicUrl(filePath);
-
-      const paymentProofUrl = urlData?.publicUrl || filePath;
-
-      const { error: insertError } = await supabase
-        .from("orders")
-        .insert([
-          {
-            order_code: orderCode,
-            product_id: String(item.id),
-            product_name: item.name || item.title || "-",
-            price: Number(item.price) || 0,
-            payment_method: "qris_dana",
-            buyer_gmail: gmailVal,
-            buyer_phone: cleanPhone,
-            payment_proof_url: paymentProofUrl,
-            status: "menunggu_konfirmasi_admin"
-          }
-        ]);
-
-      if (insertError) throw insertError;
+        try {
+      const { paymentProofUrl } = await submitQrisDanaOrder({
+        orderCode,
+        productId: item.id,
+        productName: item.name || item.title || "-",
+        price: Number(item.price) || 0,
+        buyerGmail: gmailVal,
+        buyerPhone: cleanPhone,
+        proofFile
+      });
 
       if (submitBtn) {
         submitBtn.textContent = "Pesanan Terkirim ✓";
       }
 
-      if (resultEl) {
+            if (resultEl) {
         resultEl.hidden = false;
         resultEl.classList.remove("hidden");
         resultEl.innerHTML = `
           <strong>Pesanan tercatat — Menunggu Konfirmasi Admin</strong><br />
           <span>Kode Order: <strong>${escapeHtml(orderCode)}</strong></span><br />
           <span>Produk: ${escapeHtml(item.name || "-")} (${escapeHtml(formatRupiah(item.price))})</span><br />
-          <span>Gmail Tujuan: ${escapeHtml(gmailVal)} | No. WA: ${escapeHtml(cleanPhone)}</span>
+          <span>Gmail Tujuan: ${escapeHtml(gmailVal)} | No. WA: ${escapeHtml(cleanPhone)}</span><br />
+          <span>Bukti TF: <a href="${escapeHtml(paymentProofUrl)}" target="_blank" rel="noopener noreferrer">Lihat Bukti</a></span>
         `;
       }
     } catch (err) {
@@ -506,7 +489,6 @@ function renderCheckoutMethodStep(item) {
     }
   });
 }
-
 
 function bindTokoCardClick() {
   const listEl = document.getElementById("hvTokoList");
