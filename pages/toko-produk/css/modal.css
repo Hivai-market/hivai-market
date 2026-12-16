@@ -1,206 +1,132 @@
-.hv-method-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.hv-method-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(15, 23, 42, 0.9);
-  color: #f8fafc;
-  text-align: left;
+.hv-toko-card[data-product-id] {
   cursor: pointer;
 }
 
-.hv-method-btn.is-selected {
-  border-color: #38bdf8;
-  background: rgba(14, 116, 144, 0.35);
+.hv-modal-backdrop.hidden,
+.hv-gmail-box.hidden,
+.hv-order-result.hidden {
+  display: none;
 }
 
-.hv-method-btn.is-disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.hv-method-btn small {
-  font-size: 0.68rem;
-  color: #cbd5e1;
-}
-
-.hv-qris-panel {
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
-  padding-top: 12px;
+.hv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(2, 6, 23, 0.78);
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
 }
 
-.hv-qris-note {
-  margin: 0;
-  font-size: 0.82rem;
-  color: #e2e8f0;
-}
-
-.hv-qris-img {
+.hv-modal-card {
+  position: relative;
   width: 100%;
-  max-width: 220px;
-  align-self: center;
-  border-radius: 10px;
-  background: #fff;
-  padding: 6px;
-}
-
-.hv-gmail-box {
-  margin-top: 6px;
-  padding: 10px;
-  border-radius: 10px;
-  background: rgba(2, 6, 23, 0.6);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.hv-chat-bubble {
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: #bae6fd;
-  background: rgba(14, 116, 144, 0.28);
-  padding: 8px 10px;
-  border-radius: 8px;
-}
-
-.hv-gmail-label {
-  font-size: 0.76rem;
-  color: #cbd5e1;
-}
-
-.hv-gmail-input {
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.35);
+  max-width: 460px;
+  max-height: 88vh;
+  overflow-y: auto;
   background: #0f172a;
   color: #f8fafc;
-  font-size: 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
 }
 
-.hv-order-result {
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: #bbf7d0;
-  background: rgba(20, 83, 45, 0.35);
-  border: 1px solid rgba(74, 222, 128, 0.35);
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-.hv-method-list {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.hv-method-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 3px;
-  padding: 9px 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  background: rgba(15, 23, 42, 0.9);
+.hv-modal-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  background: rgba(30, 41, 59, 0.9);
   color: #f8fafc;
-  text-align: left;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+  line-height: 1;
   cursor: pointer;
 }
 
-.hv-method-btn.is-selected {
-  border-color: #38bdf8;
-  background: rgba(14, 116, 144, 0.35);
-}
-
-.hv-method-btn.is-disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.hv-method-btn small {
-  font-size: 0.68rem;
-  color: #cbd5e1;
-}
-
-.hv-qris-panel {
-  border-top: 1px solid rgba(148, 163, 184, 0.2);
-  padding-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.hv-qris-note {
-  margin: 0;
-  font-size: 0.82rem;
-  color: #e2e8f0;
-}
-
-.hv-qris-img {
+.hv-modal-img {
   width: 100%;
-  max-width: 220px;
-  align-self: center;
-  border-radius: 10px;
-  background: #fff;
-  padding: 6px;
-}
-
-.hv-gmail-box {
-  margin-top: 6px;
-  padding: 10px;
+  max-height: 220px;
+  object-fit: contain;
   border-radius: 10px;
   background: rgba(2, 6, 23, 0.6);
-  border: 1px solid rgba(56, 189, 248, 0.35);
+  margin-bottom: 10px;
+}
+
+.hv-modal-meta {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  margin-bottom: 6px;
 }
 
-.hv-chat-bubble {
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: #bae6fd;
-  background: rgba(14, 116, 144, 0.28);
-  padding: 8px 10px;
-  border-radius: 8px;
+.hv-modal-tier-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
 }
 
-.hv-gmail-label {
-  font-size: 0.76rem;
+.hv-modal-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.hv-modal-price {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+.hv-modal-stock,
+.hv-modal-sub {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
   color: #cbd5e1;
 }
 
-.hv-gmail-input {
-  width: 100%;
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid rgba(148, 163, 184, 0.35);
-  background: #0f172a;
-  color: #f8fafc;
-  font-size: 0.85rem;
+.hv-modal-desc {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #e2e8f0;
+  background: rgba(2, 6, 23, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 14px;
 }
 
-.hv-order-result {
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: #bbf7d0;
-  background: rgba(20, 83, 45, 0.35);
-  border: 1px solid rgba(74, 222, 128, 0.35);
-  border-radius: 8px;
-  padding: 8px 10px;
+.hv-modal-actions {
+  display: flex;
+  justify-content: stretch;
+}
+
+.hv-btn-co-primary {
+  width: 100%;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #061324;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.hv-btn-link {
+  background: transparent;
+  border: none;
+  color: #7dd3fc;
+  padding: 0 0 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
 }
