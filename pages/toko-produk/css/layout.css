@@ -1,1 +1,129 @@
+.hv-toko-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 16px 96px;
+}
+
+.hv-toko-head {
+  margin-bottom: 18px;
+}
+
+.hv-toko-head h1 {
+  margin: 0 0 6px;
+  font-size: 1.35rem;
+}
+
+#hvTokoStatus {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.hv-toko-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .hv-toko-grid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+  }
+}
+
+.hv-toko-img {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  object-fit: contain;
+  background: rgba(2, 6, 23, 0.55);
+  display: block;
+}
+
+.hv-toko-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hv-toko-cat {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+.hv-toko-title {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.hv-toko-price {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+/* Dipertahankan agar deskripsi & stok tidak tampil di grid */
+.hv-toko-desc,
+.hv-toko-stock {
+  display: none;
+}
+
+.hv-toko-desc {
+  white-space: pre-line;
+  line-height: 1.45;
+}
+
+.hv-toko-empty {
+  opacity: 0.8;
+}
+
+.hv-toko-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.hv-filter-role-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hv-role-filter-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hv-role-filter-btn.is-active {
+  background: rgba(2, 132, 199, 0.25);
+  border-color: #38bdf8;
+  color: #f0f9ff;
+}
+
+.hv-role-count {
+  font-size: 0.66rem;
+  color: #94a3b8;
+}
 
