@@ -106,7 +106,9 @@
   import { initTokoPage } from "./js/toko.js";
 
   renderLayout("toko-produk");
-  initTokoPage();
+  initTokoPage().catch((err) => {
+    console.error("initTokoPage error:", err);
+  });
 </script>
 </body>
 </html>
