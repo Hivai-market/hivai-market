@@ -102,27 +102,12 @@
   </main>
 
   <script type="module">
-  const statusEl = document.getElementById("hvTokoStatus");
-  const show = (msg) => {
-    if (statusEl) statusEl.textContent = msg;
-  };
+  import { renderLayout } from "../../shared/js/layout.js";
+  import { initTokoPage } from "./js/toko.js";
 
-  show("A. Module jalan, memuat layout...");
-
-  try {
-    const layoutMod = await import("../../shared/js/layout.js?v=100");
-    layoutMod.renderLayout("toko-produk");
-    show("B. Layout OK, memuat ./js/toko.js...");
-
-    const tokoMod = await import("./js/toko.js?v=100");
-    show("C. toko.js OK, menjalankan initTokoPage...");
-
-    await tokoMod.initTokoPage();
-  } catch (err) {
-    show("MATI DI: " + (err?.message || String(err)));
-  }
+  renderLayout("toko-produk");
+  initTokoPage();
 </script>
-
 
 </body>
 </html>
