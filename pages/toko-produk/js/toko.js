@@ -1,5 +1,4 @@
 import { fetchProducts } from "../../../shared/js/supabase-service.js";
-import { fetchProducts } from "../../shared/js/supabase-service.js";
 import { loadTokoAnnouncement } from "./announcement.js";
 import {
   escapeHtml,
