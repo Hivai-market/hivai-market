@@ -1,18 +1,16 @@
 import { submitQrisDanaOrder } from "../../shared/js/supabase-service.js";
 import { escapeHtml, formatRupiah } from "./format-tier.js";
-import { openProductDetailModal } from "./modal.js";
-
-let qrisPaidConfirmed = false;
-
-export function resetQrisCheckoutState() {
-  qrisPaidConfirmed = false;
-}
+import {
+  getQrisPaidConfirmed,
+  openProductDetailModal,
+  setQrisPaidConfirmed
+} from "./modal.js";
 
 export function renderCheckoutMethodStep(item) {
   const body = document.getElementById("hvTokoModalBody");
   if (!body) return;
 
-  resetQrisCheckoutState();
+  setQrisPaidConfirmed(false);
 
   body.innerHTML = `
     <button type="button" id="hvBtnBackDetail" class="hv-btn-link">&larr; Kembali ke detail produk</button>
@@ -90,11 +88,11 @@ export function renderCheckoutMethodStep(item) {
   `;
 
   document.getElementById("hvBtnBackDetail")?.addEventListener("click", () => {
-    openProductDetailModal(item);
+    openProductDetailModal(item.id);
   });
 
   document.getElementById("hvBtnConfirmQris")?.addEventListener("click", () => {
-    qrisPaidConfirmed = true;
+    setQrisPaidConfirmed(true);
     const gmailBox = document.getElementById("hvGmailChatBox");
     const confirmBtn = document.getElementById("hvBtnConfirmQris");
     if (confirmBtn) {
@@ -109,7 +107,7 @@ export function renderCheckoutMethodStep(item) {
   });
 
   document.getElementById("hvBtnSubmitGmailOrder")?.addEventListener("click", async () => {
-    if (!qrisPaidConfirmed) return;
+    if (!getQrisPaidConfirmed()) return;
 
     const submitBtn = document.getElementById("hvBtnSubmitGmailOrder");
     const inputEl = document.getElementById("hvBuyerGmailInput");
@@ -147,13 +145,15 @@ export function renderCheckoutMethodStep(item) {
 
     const cleanPhone = digitsOnly.startsWith("0") ? "62" + digitsOnly.slice(1) : digitsOnly;
     const orderCode = `HV-${Date.now()}`;
+    const fileExt = (proofFile.name.split(".").pop() || "jpg").toLowerCase();
+    const filePath = `${orderCode}.${fileExt}`;
 
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.textContent = "Mengunggah & Menyimpan...";
     }
 
-    try {
+        try {
       const { paymentProofUrl } = await submitQrisDanaOrder({
         orderCode,
         productId: item.id,
@@ -168,7 +168,7 @@ export function renderCheckoutMethodStep(item) {
         submitBtn.textContent = "Pesanan Terkirim ✓";
       }
 
-      if (resultEl) {
+            if (resultEl) {
         resultEl.hidden = false;
         resultEl.classList.remove("hidden");
         resultEl.innerHTML = `
