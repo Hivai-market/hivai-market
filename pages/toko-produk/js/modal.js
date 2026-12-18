@@ -5,7 +5,6 @@ import {
   getTierByPrice
 } from "./format-tier.js";
 import { renderCheckoutMethodStep } from "./checkout-qris.js";
-import { getReadyProducts } from "./toko.js";
 
 let activeCheckoutProduct = null;
 let qrisPaidConfirmed = false;
@@ -50,8 +49,11 @@ export function closeTokoModal() {
   qrisPaidConfirmed = false;
 }
 
-export function openProductDetailModal(productId) {
-  const item = getReadyProducts().find((p) => String(p.id) === String(productId));
+export function openProductDetailModal(productOrId, productsList = []) {
+  const item =
+    productOrId && typeof productOrId === "object"
+      ? productOrId
+      : productsList.find((p) => String(p.id) === String(productOrId));
   if (!item) return;
 
   activeCheckoutProduct = item;
