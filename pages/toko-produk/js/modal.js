@@ -4,18 +4,18 @@ import {
   formatRupiah,
   getTierByPrice
 } from "./format-tier.js";
+import { renderCheckoutMethodStep } from "./checkout-qris.js";
+import { getReadyProducts } from "./toko.js";
 
 let activeCheckoutProduct = null;
-let onResetCheckoutState = null;
-let onSelectCheckoutMethod = null;
+let qrisPaidConfirmed = false;
 
-export function registerCheckoutHandlers({ onReset, onSelectMethod } = {}) {
-  onResetCheckoutState = onReset || null;
-  onSelectCheckoutMethod = onSelectMethod || null;
+export function setQrisPaidConfirmed(value) {
+  qrisPaidConfirmed = value;
 }
 
-export function getActiveCheckoutProduct() {
-  return activeCheckoutProduct;
+export function getQrisPaidConfirmed() {
+  return qrisPaidConfirmed;
 }
 
 export function ensureTokoModalElements() {
@@ -47,18 +47,15 @@ export function closeTokoModal() {
   if (!backdrop) return;
   backdrop.classList.add("hidden");
   activeCheckoutProduct = null;
-  if (typeof onResetCheckoutState === "function") {
-    onResetCheckoutState();
-  }
+  qrisPaidConfirmed = false;
 }
 
-export function openProductDetailModal(item) {
+export function openProductDetailModal(productId) {
+  const item = getReadyProducts().find((p) => String(p.id) === String(productId));
   if (!item) return;
 
   activeCheckoutProduct = item;
-  if (typeof onResetCheckoutState === "function") {
-    onResetCheckoutState();
-  }
+  qrisPaidConfirmed = false;
 
   const backdrop = ensureTokoModalElements();
   const body = document.getElementById("hvTokoModalBody");
@@ -81,8 +78,6 @@ export function openProductDetailModal(item) {
 
   backdrop.classList.remove("hidden");
   document.getElementById("hvBtnOpenCo")?.addEventListener("click", () => {
-    if (typeof onSelectCheckoutMethod === "function") {
-      onSelectCheckoutMethod(item);
-    }
+    renderCheckoutMethodStep(item);
   });
 }
