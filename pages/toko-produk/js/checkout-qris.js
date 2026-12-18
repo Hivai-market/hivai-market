@@ -1,4 +1,4 @@
-import { submitQrisDanaOrder } from "../../shared/js/supabase-service.js";
+import { submitQrisDanaOrder } from "../../../shared/js/supabase-service.js";
 import { escapeHtml, formatRupiah } from "./format-tier.js";
 import {
   getQrisPaidConfirmed,
