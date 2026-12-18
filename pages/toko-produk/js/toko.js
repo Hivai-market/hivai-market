@@ -8,12 +8,15 @@ import {
   ROLE_KEYS,
   TIER_KEYS
 } from "./format-tier.js";
-import { openProductDetailModal, registerCheckoutHandlers } from "./modal.js";
-import { renderCheckoutMethodStep, resetQrisCheckoutState } from "./checkout-qris.js";
+import { openProductDetailModal } from "./modal.js";
 
 let allReadyProducts = [];
 let activeTierFilter = "all";
 let activeRoleFilter = "all";
+
+export function getReadyProducts() {
+  return allReadyProducts;
+}
 
 function renderCard(item) {
   const tier = getTierByPrice(item.price);
@@ -128,26 +131,7 @@ function bindTokoFilterEvents() {
   }
 }
 
-function bindTokoCardClick() {
-  const listEl = document.getElementById("hvTokoList");
-  if (!listEl) return;
-
-  listEl.addEventListener("click", (e) => {
-    const card = e.target.closest(".hv-toko-card[data-product-id]");
-    if (!card) return;
-    const item = allReadyProducts.find((p) => String(p.id) === String(card.dataset.productId));
-    if (item) {
-      openProductDetailModal(item);
-    }
-  });
-}
-
 export async function initTokoPage() {
-  registerCheckoutHandlers({
-    onReset: resetQrisCheckoutState,
-    onSelectMethod: renderCheckoutMethodStep
-  });
-
   loadTokoAnnouncement();
 
   const listEl = document.getElementById("hvTokoList");
@@ -176,4 +160,15 @@ export async function initTokoPage() {
     listEl.innerHTML = `<p class="hv-toko-empty">Gagal memuat katalog produk.</p>`;
     if (statusEl) statusEl.textContent = err.message || "Terjadi kesalahan saat memuat data.";
   }
+}
+
+function bindTokoCardClick() {
+  const listEl = document.getElementById("hvTokoList");
+  if (!listEl) return;
+
+  listEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".hv-toko-card[data-product-id]");
+    if (!card) return;
+    openProductDetailModal(card.dataset.productId);
+  });
 }
