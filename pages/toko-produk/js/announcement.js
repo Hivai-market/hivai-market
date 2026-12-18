@@ -1,6 +1,4 @@
-import { fetchProducts } from "../../../shared/js/supabase-service.js";
-import { getTokoAnnouncementSetting } from "../../shared/js/supabase-service.js";
-
+import { getTokoAnnouncementSetting } from "../../../shared/js/supabase-service.js";
 let tokoAnnouncementTypingTimer = null;
 
 export function renderTokoAnnouncement(announcement) {
